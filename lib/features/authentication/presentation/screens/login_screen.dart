@@ -76,6 +76,7 @@ class LoginScreen extends StatelessWidget {
                                 {
                                   return 'Please enter your email';
                                 }
+ return null;
                               },
                               hint: AppString.email.toLowerCase(),
                               prefix: Icons.email,
@@ -118,6 +119,7 @@ class LoginScreen extends StatelessWidget {
                                 {
                                   return 'Please enter your password';
                                 }
+ return null;
                               },
                               hint: AppString.password.toLowerCase(),
                               borderRadius: BorderRadius.circular(24.r),

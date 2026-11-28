@@ -42,6 +42,7 @@ class SearchScreen extends StatelessWidget {
                                 if (value!.isEmpty) {
                                   return 'Please enter your product that search on ';
                                 }
+ return null;
                               },
                               onSubmit: (value)
                               {

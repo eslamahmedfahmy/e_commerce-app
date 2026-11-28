@@ -5,7 +5,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:material_floating_search_bar/material_floating_search_bar.dart';
 import 'package:shop_app/core/services/services_locator.dart';
 import 'package:shop_app/core/utils/dummy/app_color.dart';
 import 'package:shop_app/core/utils/dummy/constant.dart';
@@ -79,67 +78,86 @@ class _GoogleMapScreenState extends State<GoogleMapScreen> {
         CameraUpdate.newCameraPosition(myCurrentLocationCameraPosition));
   }
 
-  FloatingSearchBarController searchController = FloatingSearchBarController();
+  final TextEditingController searchController = TextEditingController();
+  final FocusNode searchFocusNode = FocusNode();
+  Timer? _debounce;
+  bool _showSuggestions = false;
 
+  @override
+  void dispose() {
+    _debounce?.cancel();
+    searchController.dispose();
+    searchFocusNode.dispose();
+    super.dispose();
+  }
+
+  void _onQueryChanged(String query, BuildContext blocContext) {
+    _debounce?.cancel();
+    _debounce = Timer(const Duration(milliseconds: 500), () {
+      if (query.trim().isEmpty) return;
+      getPlacesSuggestions(query, blocContext);
+    });
+  }
+
+  /// Search box with a suggestions list under it (replaces the discontinued
+  /// material_floating_search_bar package).
   Widget buildFloatingSearchBar() {
     final isPortrait =
-        MediaQuery
-            .of(context)
-            .orientation == Orientation.portrait;
+        MediaQuery.of(context).orientation == Orientation.portrait;
 
     return BlocBuilder<GoogleMapsCubit, GoogleMapsState>(
       builder: (context, state) {
-        return FloatingSearchBar(
-          controller: searchController,
-          automaticallyImplyBackButton: false,
-          elevation: 6,
-          hintStyle: Theme
-              .of(context)
-              .textTheme
-              .headlineSmall,
-          queryStyle: TextStyle(fontSize: 18),
-          hint: 'Find a place...',
-          border: BorderSide(style: BorderStyle.none),
-          borderRadius: BorderRadius.circular(24.r),
-          margins: EdgeInsets.fromLTRB(20, 70, 20, 0),
-          padding: EdgeInsets.fromLTRB(8, 0, 2, 0),
-          height: 52,
-          scrollPadding: EdgeInsets.only(top: 16, bottom: 56),
-          transitionDuration: Duration(microseconds: 600),
-          transitionCurve: Curves.easeInOut,
-          physics: BouncingScrollPhysics(),
-          axisAlignment: isPortrait ? 0 : -1,
-          openAxisAlignment: 0,
-          width: isPortrait ? 420.w : 500.w,
-          debounceDelay: Duration(milliseconds: 500),
-          onQueryChanged: (query) {
-            getPlacesSuggestions(query, context);
-          },
-          onFocusChanged: (_) {},
-          transition: CircularFloatingSearchBarTransition(),
-          actions: [
-            FloatingSearchBarAction(
-              showIfOpened: false,
-              child: CircularButton(
-                icon: Icon(Icons.place, color: AppColors.primaryColor),
-                onPressed: () {},
-              ),
+        return Align(
+          alignment: Alignment.topCenter,
+          child: Container(
+            width: isPortrait ? 420.w : 500.w,
+            margin: const EdgeInsets.fromLTRB(20, 70, 20, 0),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Material(
+                  elevation: 6,
+                  borderRadius: BorderRadius.circular(24.r),
+                  child: TextField(
+                    controller: searchController,
+                    focusNode: searchFocusNode,
+                    style: const TextStyle(fontSize: 18),
+                    onChanged: (query) {
+                      setState(() => _showSuggestions = true);
+                      _onQueryChanged(query, context);
+                    },
+                    decoration: InputDecoration(
+                      hintText: 'Find a place...',
+                      hintStyle: Theme.of(context).textTheme.headlineSmall,
+                      contentPadding:
+                          const EdgeInsets.symmetric(horizontal: 16),
+                      border: InputBorder.none,
+                      suffixIcon:
+                          Icon(Icons.place, color: AppColors.primaryColor),
+                    ),
+                  ),
+                ),
+                if (_showSuggestions)
+                  Flexible(
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(8),
+                      child: Material(
+                        color: Colors.white,
+                        child: SingleChildScrollView(
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              buildSuggestionsBloc(),
+                              buildSelectedPlaceLocationBloc(),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
             ),
-          ],
-          builder: (context, transition) {
-            return ClipRRect(
-              borderRadius: BorderRadius.circular(8),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children:
-                [
-                  buildSuggestionsBloc(),
-                  buildSelectedPlaceLocationBloc(),
-                ],
-              ),
-            );
-          },
+          ),
         );
       },
     );
@@ -171,7 +189,8 @@ class _GoogleMapScreenState extends State<GoogleMapScreen> {
             return InkWell(
               onTap: () async {
                 searchMapsPlaceSuggestion = places[index];
-                searchController.close();
+                searchFocusNode.unfocus();
+                setState(() => _showSuggestions = false);
                 getSelectedPlacedLocation(context);
               },
               child: PlaceItemWidget(

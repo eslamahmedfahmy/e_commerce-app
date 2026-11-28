@@ -6,7 +6,7 @@ import 'package:shop_app/core/utils/dummy/constant.dart';
 class DioClient {
   DioClient._();
 
-  static const int _timeoutMs = 20 * 1000;
+  static const Duration _timeout = Duration(seconds: 20);
 
   /// Client for the shop backend: base URL, JSON headers and the auth token.
   static final Dio api = _createApi();
@@ -15,8 +15,8 @@ class DioClient {
   static final Dio external = Dio(
     BaseOptions(
       receiveDataWhenStatusError: true,
-      connectTimeout: _timeoutMs,
-      receiveTimeout: _timeoutMs,
+      connectTimeout: _timeout,
+      receiveTimeout: _timeout,
     ),
   );
 
@@ -25,8 +25,8 @@ class DioClient {
       BaseOptions(
         baseUrl: ApiConstant.baseUrl,
         receiveDataWhenStatusError: true,
-        connectTimeout: _timeoutMs,
-        receiveTimeout: _timeoutMs,
+        connectTimeout: _timeout,
+        receiveTimeout: _timeout,
         headers: {
           'Content-Type': 'application/json',
           'lang': 'en',

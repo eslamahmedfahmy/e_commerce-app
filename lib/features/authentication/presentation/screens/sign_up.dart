@@ -73,6 +73,7 @@ class SignUpScreen extends StatelessWidget
                                 {
                                   return 'Please enter your name';
                                 }
+ return null;
                               },
                               hint: AppString.name.toLowerCase(),
                               prefix: Icons.supervised_user_circle_outlined,
@@ -109,6 +110,7 @@ class SignUpScreen extends StatelessWidget
                                 {
                                   return 'Please enter your email';
                                 }
+ return null;
                               },
                               hint: AppString.email.toLowerCase(),
                               prefix: Icons.email,
@@ -151,6 +153,7 @@ class SignUpScreen extends StatelessWidget
                                 {
                                   return 'Please enter your password';
                                 }
+ return null;
                               },
                               hint: 'password',
                               borderRadius: BorderRadius.circular(24.r),
@@ -185,6 +188,7 @@ class SignUpScreen extends StatelessWidget
                                 {
                                   return 'Please enter your phone';
                                 }
+ return null;
                               },
                               hint: AppString.phone.toLowerCase(),
                               prefix: Icons.phone,

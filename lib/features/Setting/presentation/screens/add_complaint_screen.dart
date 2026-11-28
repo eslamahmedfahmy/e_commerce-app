@@ -93,6 +93,7 @@ class AddComplaintScreen extends StatelessWidget {
                       if (value!.isEmpty) {
                         return 'please enter your complaint';
                       }
+ return null;
                     }
                 ),
                 SizedBox(height: 50.h,),
