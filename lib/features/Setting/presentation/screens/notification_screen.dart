@@ -14,11 +14,9 @@ class NotificationScreens extends StatelessWidget {
       create: (context) => sl<SettingCubit>()..getNotificationData(token: token),
       child: Scaffold(
         appBar: AppBar(
+          title: const Text('Notifications'),
           leading: IconButton(
-            onPressed: ()
-            {
-
-            },
+            onPressed: () => Navigator.of(context).pop(),
             icon: const Icon(Icons.arrow_back_ios,),
           ),
         ),
