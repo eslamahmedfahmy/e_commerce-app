@@ -10,9 +10,12 @@ import 'package:shop_app/features/Setting/domain/usecases/add_complaint_use_case
 import 'package:shop_app/features/Setting/domain/usecases/cansel_order_use_case.dart';
 import 'package:shop_app/features/Setting/domain/usecases/notification_use_case.dart';
 
+import 'package:shop_app/features/Setting/domain/usecases/update_profile_use_case.dart';
+
 abstract class SettingBaseRepository
 {
   Future<Either<Failure, ProfileData>> getProfileData();
+  Future<Either<Failure, ProfileData>> updateProfile(UpdateProfileParameters parameters);
   Future<Either<Failure, List<Notifications>>> getNotificationData(NotificationDataParameters parameters);
   Future<Either<Failure , List<GetOrder>>> getOrder();
   Future<Either<Failure , LogOut>> logOut();

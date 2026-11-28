@@ -15,6 +15,7 @@ import 'package:shop_app/features/Setting/domain/usecases/get_order_use_case.dar
 import 'package:shop_app/features/Setting/domain/usecases/log_out_use_case.dart';
 import 'package:shop_app/features/Setting/domain/usecases/notification_use_case.dart';
 import 'package:shop_app/features/Setting/domain/usecases/profile_use_case.dart';
+import 'package:shop_app/features/Setting/domain/usecases/update_profile_use_case.dart';
 
 part 'setting_state.dart';
 
@@ -26,6 +27,7 @@ class SettingCubit extends Cubit<SettingState> {
       this.logoutUseCase,
       this.canselOrderUseCase,
       this.addComplaintUseCase,
+      this.updateProfileUseCase,
       ) : super(SettingInitial());
 
   static SettingCubit get(context) => BlocProvider.of(context);
@@ -43,6 +45,25 @@ class SettingCubit extends Cubit<SettingState> {
     }, (r) {
       getProfile = r;
       emit(GetProfileSuccessState(r));
+    });
+  }
+
+  UpdateProfileUseCase updateProfileUseCase;
+
+  FutureOr<void> updateProfile({
+    required String name,
+    required String email,
+    required String phone,
+  }) async {
+    emit(UpdateProfileLoadingState());
+    final result = await updateProfileUseCase(
+        UpdateProfileParameters(name: name, email: email, phone: phone));
+
+    result.fold((l) {
+      emit(UpdateProfileErrorState(l.message));
+    }, (r) {
+      getProfile = r;
+      emit(UpdateProfileSuccessState(r));
     });
   }
 

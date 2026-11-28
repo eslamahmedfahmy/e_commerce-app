@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:shop_app/core/utils/common/app_color.dart';
 import 'package:shop_app/features/Setting/presentation/controller/setting_cubit.dart';
+import 'package:shop_app/features/Setting/presentation/screens/edit_profile_screen.dart';
 
 class GetProfileComponent extends StatelessWidget {
   const GetProfileComponent({Key? key}) : super(key: key);
@@ -56,7 +57,9 @@ class GetProfileComponent extends StatelessWidget {
               flex: 1,
             ),
             IconButton(
-              onPressed: () {},
+              onPressed: () => Navigator.of(context).push(MaterialPageRoute(
+                builder: (_) => EditProfileScreen(cubit: cubit),
+              )),
               icon: const Icon(Icons.arrow_forward_ios_rounded),
             ),
           ],

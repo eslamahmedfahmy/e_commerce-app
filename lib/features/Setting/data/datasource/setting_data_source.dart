@@ -12,9 +12,12 @@ import 'package:shop_app/features/Setting/domain/usecases/add_complaint_use_case
 import 'package:shop_app/features/Setting/domain/usecases/cansel_order_use_case.dart';
 import 'package:shop_app/features/Setting/domain/usecases/notification_use_case.dart';
 
+import 'package:shop_app/features/Setting/domain/usecases/update_profile_use_case.dart';
+
 abstract class SettingBaseRemoteDataSource
 {
   Future<ProfileModel> getProfileData();
+  Future<ProfileModel> updateProfile(UpdateProfileParameters parameters);
   Future<List<NotificationModel>> getNotificationData(NotificationDataParameters parameters);
   Future<List<GetOrderModel>> getOrder();
   Future<LogOutModel> logOut();
@@ -29,6 +32,24 @@ class SettingRemoteDataSource extends SettingBaseRemoteDataSource
   Future<ProfileModel> getProfileData() async
   {
     final response = await DioClient.api.get(ApiConstant.getDataProfile);
+    if(response.data['status'] == true)
+    {
+      return ProfileModel.fromJson(response.data['data']);
+    }else
+    {
+      throw ServerException(errorMessageModel: ErrorMessageModel.fromJson(response.data));
+    }
+  }
+
+  @override
+  Future<ProfileModel> updateProfile(UpdateProfileParameters parameters) async
+  {
+    final response = await DioClient.api.put(ApiConstant.updateProfile, data:
+    {
+      'name': parameters.name,
+      'email': parameters.email,
+      'phone': parameters.phone,
+    });
     if(response.data['status'] == true)
     {
       return ProfileModel.fromJson(response.data['data']);

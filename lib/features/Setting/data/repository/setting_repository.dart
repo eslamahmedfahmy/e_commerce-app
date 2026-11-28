@@ -13,6 +13,8 @@ import 'package:shop_app/features/Setting/domain/usecases/add_complaint_use_case
 import 'package:shop_app/features/Setting/domain/usecases/cansel_order_use_case.dart';
 import 'package:shop_app/features/Setting/domain/usecases/notification_use_case.dart';
 
+import 'package:shop_app/features/Setting/domain/usecases/update_profile_use_case.dart';
+
 class SettingRepository extends SettingBaseRepository
 {
   final SettingBaseRemoteDataSource settingBaseRemoteDataSource;
@@ -33,6 +35,18 @@ class SettingRepository extends SettingBaseRepository
     }
 
 
+  }
+
+  @override
+  Future<Either<Failure, ProfileData>> updateProfile(UpdateProfileParameters parameters) async
+  {
+    try
+    {
+      return Right(await settingBaseRemoteDataSource.updateProfile(parameters));
+    }on ServerException catch(failure)
+    {
+      return Left(ServerFailure(failure.errorMessageModel.message));
+    }
   }
 
   @override
