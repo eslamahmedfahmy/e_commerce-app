@@ -1,6 +1,10 @@
 class ApiConstant
 {
-  static const String baseUrl = 'https://student.valuxapps.com/api/';
+  // Override with --dart-define=API_BASE_URL=<url> (for example a local mock server).
+  static const String baseUrl = String.fromEnvironment(
+    'API_BASE_URL',
+    defaultValue: 'https://student.valuxapps.com/api/',
+  );
 
   static const String signIn = 'login';
 
