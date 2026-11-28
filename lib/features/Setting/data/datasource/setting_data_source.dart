@@ -100,11 +100,13 @@ class SettingRemoteDataSource extends SettingBaseRemoteDataSource
   @override
   Future<AddComplaintModel> addComplaint(AddComplaintParameters parameter)async
   {
+    // Send the logged-in user's own details instead of fixed placeholder values.
+    final profile = await getProfileData();
     final response = await DioClient.api.post(ApiConstant.addComplaint , data:
     {
-      'name': 'ahmed',
-      'phone': '22111',
-      'email': 'ajdmmed@gmail.com',
+      'name': profile.name,
+      'phone': profile.phone,
+      'email': profile.email,
       'message': parameter.message,
     });
 
