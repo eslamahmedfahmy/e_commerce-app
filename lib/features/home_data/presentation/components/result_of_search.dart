@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
-import 'package:shop_app/core/utils/dummy/constant.dart';
+import 'package:shop_app/core/utils/common/constant.dart';
 import 'package:shop_app/features/home_data/presentation/controller/home_cubit.dart';
 import 'package:shop_app/features/home_data/presentation/screens/product_details_screen.dart';
 
@@ -53,7 +53,6 @@ class ResultComponent extends StatelessWidget {
               IconButton(
                 onPressed: ()
                 {
-                  print(' I came ********************');
                   cubit.addItemToFavorite(id: cubit.search[index].id);
                 },
                 icon: cubit.favorite[cubit.search[index].id] ?? true ? Icon(
@@ -70,7 +69,6 @@ class ResultComponent extends StatelessWidget {
               IconButton(
                 onPressed: ()
                 {
-                  print(' I came After To Add To Cart ********************');
                   cubit.addItemToCart(id: cubit.search[index].id);
                 },
                 icon: cubit.cart[cubit.search[index].id] ?? true ? Icon(

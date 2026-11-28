@@ -6,21 +6,21 @@ import 'package:shop_app/core/base_use_case/base_use_case.dart';
 import 'package:shop_app/features/Setting/presentation/screens/setting_screen.dart';
 import 'package:shop_app/features/cart/presentation/screens/cart_screen.dart';
 import 'package:shop_app/features/favorite/presentation/screens/favorite_screen.dart';
-import 'package:shop_app/features/home_data/domain/entites/add_cart.dart';
-import 'package:shop_app/features/home_data/domain/entites/add_favorite.dart';
-import 'package:shop_app/features/home_data/domain/entites/banner.dart';
-import 'package:shop_app/features/home_data/domain/entites/categories.dart';
-import 'package:shop_app/features/home_data/domain/entites/product.dart';
-import 'package:shop_app/features/home_data/domain/entites/product_details.dart';
-import 'package:shop_app/features/home_data/domain/entites/search.dart';
-import 'package:shop_app/features/home_data/domain/usescase/add_or_remove_cart_use_case.dart';
-import 'package:shop_app/features/home_data/domain/usescase/add_or_remove_favorite_use_case.dart';
-import 'package:shop_app/features/home_data/domain/usescase/banner_home.dart';
-import 'package:shop_app/features/home_data/domain/usescase/categories_details_use_case.dart';
-import 'package:shop_app/features/home_data/domain/usescase/categories_home.dart';
-import 'package:shop_app/features/home_data/domain/usescase/product_detail_use_case.dart';
-import 'package:shop_app/features/home_data/domain/usescase/product_home.dart';
-import 'package:shop_app/features/home_data/domain/usescase/search_use_case.dart';
+import 'package:shop_app/features/home_data/domain/entities/add_cart.dart';
+import 'package:shop_app/features/home_data/domain/entities/add_favorite.dart';
+import 'package:shop_app/features/home_data/domain/entities/banner.dart';
+import 'package:shop_app/features/home_data/domain/entities/categories.dart';
+import 'package:shop_app/features/home_data/domain/entities/product.dart';
+import 'package:shop_app/features/home_data/domain/entities/product_details.dart';
+import 'package:shop_app/features/home_data/domain/entities/search.dart';
+import 'package:shop_app/features/home_data/domain/usecases/add_or_remove_cart_use_case.dart';
+import 'package:shop_app/features/home_data/domain/usecases/add_or_remove_favorite_use_case.dart';
+import 'package:shop_app/features/home_data/domain/usecases/banner_home.dart';
+import 'package:shop_app/features/home_data/domain/usecases/categories_details_use_case.dart';
+import 'package:shop_app/features/home_data/domain/usecases/categories_home.dart';
+import 'package:shop_app/features/home_data/domain/usecases/product_detail_use_case.dart';
+import 'package:shop_app/features/home_data/domain/usecases/product_home.dart';
+import 'package:shop_app/features/home_data/domain/usecases/search_use_case.dart';
 import 'package:shop_app/features/home_data/presentation/screens/home_screen.dart';
 
 part 'home_state.dart';
@@ -68,7 +68,6 @@ class HomeCubit extends Cubit<HomeState> {
 
     result.fold((l) => emit(BannerErrorState(l.message)), (r) {
       bannerCubit = r;
-      print(r.runtimeType);
       emit(BannerSuccessState(r));
     });
   }
@@ -84,7 +83,6 @@ class HomeCubit extends Cubit<HomeState> {
     result.fold((l) {
       emit(CategoriesErrorState(l.message));
     }, (r) {
-      print('956562522');
       categoriesCubit = r;
       emit(CategoriesSuccessState(r));
     });
@@ -101,7 +99,6 @@ class HomeCubit extends Cubit<HomeState> {
     result.fold((l) {
       emit(ProductErrorState(l.message));
     }, (r) {
-      print('aaaaaa5555a55aa55aa55aa5a');
       productCubit = r;
       r.forEach((element)
       {
@@ -110,7 +107,6 @@ class HomeCubit extends Cubit<HomeState> {
               element.id :  element.inFavorites,
             });
 
-        print(favorite.toString());
       });
       r.forEach((element)
       {
@@ -119,7 +115,6 @@ class HomeCubit extends Cubit<HomeState> {
               element.id :  element.inCart,
             });
 
-        print(cart.toString());
       });
       emit(ProductSuccessState(r));
     });
@@ -143,9 +138,6 @@ class HomeCubit extends Cubit<HomeState> {
       emit(AddFavoriteErrorState(l.message));
       favorite[id] =  !favorite[id]!;
     }, (r) {
-      print('aaaaaa5555a55aa55aa55aa5a');
-      print(r);
-      print(r.price);
       emit(AddFavoriteSuccessState(r));
     });
   }
@@ -166,9 +158,6 @@ class HomeCubit extends Cubit<HomeState> {
       emit(AddCartErrorState(l.message));
       cart[id] =  !cart[id]!;
     }, (r) {
-      print('aaaaaa5555a55aa55aa55aa5a');
-      print(r);
-      print(r.price);
       getProductData();
       emit(AddCartSuccessState(r));
     });
@@ -183,10 +172,7 @@ class HomeCubit extends Cubit<HomeState> {
     result.fold((l) {
       emit(SearchErrorState(l.message));
     }, (r) {
-      print('aaaaaa5555a55aa55aa55aa5a');
       search = r;
-      print(r);
-      print(r[0].price);
       r.forEach((element)
       {
         favorite.addAll(
@@ -194,7 +180,6 @@ class HomeCubit extends Cubit<HomeState> {
               element.id :  element.inFavorites,
             });
 
-        print(favorite.toString());
       });
       r.forEach((element)
       {
@@ -203,7 +188,6 @@ class HomeCubit extends Cubit<HomeState> {
               element.id :  element.inCart,
             });
 
-        print(cart.toString());
       });
       emit(SearchSuccessState(r));
     });
@@ -232,10 +216,7 @@ class HomeCubit extends Cubit<HomeState> {
     result.fold((l) {
       emit(ProductDetailsErrorState(l.message));
     }, (r) {
-      print('aaaaaa5555a55aa55aa55aa5a');
       productDetails = r;
-      print(r);
-      print(r.price);
       emit(ProductDetailsSuccessState(r));
     });
   }
@@ -255,9 +236,7 @@ class HomeCubit extends Cubit<HomeState> {
       emit(CategoriesDetailsErrorState(l.message));
     }, (r)
     {
-      print('aaaaaa5555a55aa55aa55aa5a');
       categoriesDetails = r;
-      print(r);
       r.forEach((element)
       {
         favorite.addAll(
@@ -265,7 +244,6 @@ class HomeCubit extends Cubit<HomeState> {
               element.id :  element.inFavorites,
             });
 
-        print(favorite.toString());
       });
       r.forEach((element)
       {
@@ -274,9 +252,7 @@ class HomeCubit extends Cubit<HomeState> {
               element.id :  element.inCart,
             });
 
-        print(cart.toString());
       });
-      print(r[0].price);
       emit(CategoriesDetailsSuccessState(r));
     });
   }

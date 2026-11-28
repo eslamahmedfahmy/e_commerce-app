@@ -1,5 +1,5 @@
 
-import 'package:shop_app/features/home_data/domain/entites/add_cart.dart';
+import 'package:shop_app/features/home_data/domain/entities/add_cart.dart';
 
 class AddCartModel extends AddToCart {
   const AddCartModel({

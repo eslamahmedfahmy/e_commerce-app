@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:shop_app/core/utils/dummy/app_color.dart';
-import 'package:shop_app/core/utils/dummy/constant.dart';
+import 'package:shop_app/core/utils/common/app_color.dart';
+import 'package:shop_app/core/utils/common/constant.dart';
 import 'package:shop_app/features/home_data/presentation/controller/home_cubit.dart';
 import 'package:shop_app/features/home_data/presentation/screens/categories_details_screen.dart';
 

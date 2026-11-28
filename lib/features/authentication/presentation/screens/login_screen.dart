@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:shop_app/core/services/services_locator.dart';
-import 'package:shop_app/core/utils/dummy/app_color.dart';
-import 'package:shop_app/core/utils/dummy/app_string.dart';
-import 'package:shop_app/core/utils/dummy/component_in_general.dart';
-import 'package:shop_app/core/utils/dummy/constant.dart';
+import 'package:shop_app/core/utils/common/app_color.dart';
+import 'package:shop_app/core/utils/common/app_string.dart';
+import 'package:shop_app/core/utils/common/component_in_general.dart';
+import 'package:shop_app/core/utils/common/constant.dart';
 import 'package:shop_app/features/authentication/presentation/controller/login_cubit.dart';
 import 'package:shop_app/features/authentication/presentation/screens/sign_up.dart';
 import 'package:shop_app/features/home_data/presentation/screens/bottom_nav_screen.dart';
@@ -76,6 +76,7 @@ class LoginScreen extends StatelessWidget {
                                 {
                                   return 'Please enter your email';
                                 }
+ return null;
                               },
                               hint: AppString.email.toLowerCase(),
                               prefix: Icons.email,
@@ -118,6 +119,7 @@ class LoginScreen extends StatelessWidget {
                                 {
                                   return 'Please enter your password';
                                 }
+ return null;
                               },
                               hint: AppString.password.toLowerCase(),
                               borderRadius: BorderRadius.circular(24.r),
@@ -156,7 +158,6 @@ class LoginScreen extends StatelessWidget {
                                 email: emailController.text,
                                 password: passwordController.text,
                               );
-                              print('aaaaaaaaaaaaaaaa');
                             }
 
                           },

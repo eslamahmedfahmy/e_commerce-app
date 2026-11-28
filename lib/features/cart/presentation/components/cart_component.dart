@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:shop_app/core/utils/dummy/app_color.dart';
+import 'package:shop_app/core/utils/common/app_color.dart';
 import 'package:shop_app/features/cart/presentation/controller/cart_cubit.dart';
 
 class CartComponent extends StatelessWidget {
@@ -10,7 +10,6 @@ class CartComponent extends StatelessWidget {
     return BlocConsumer<CartCubit, CartState>(
       listener: (context, state) {
         if (state is QuantityPlusState) {
-          print(state.quantity);
         }
       },
       builder: (context, state) {
@@ -163,8 +162,6 @@ class CartComponent extends StatelessWidget {
                       onTap: () {
                         cubit.removeItemFromCart(
                             id: cubit.cart.cartItems[index].productItem!.id);
-                        print(cubit.cart.cartItems[index].id);
-                        print('i deleted successfully in cart');
                       },
                       child: Icon(Icons.delete)),
                 ],

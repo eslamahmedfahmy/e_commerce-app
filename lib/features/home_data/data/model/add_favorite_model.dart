@@ -1,4 +1,4 @@
-import 'package:shop_app/features/home_data/domain/entites/add_favorite.dart';
+import 'package:shop_app/features/home_data/domain/entities/add_favorite.dart';
 
 class AddFavoriteModel extends AddFavorite {
   const AddFavoriteModel({

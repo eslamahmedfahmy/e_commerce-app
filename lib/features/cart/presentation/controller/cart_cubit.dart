@@ -3,13 +3,13 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shop_app/core/base_use_case/base_use_case.dart';
-import 'package:shop_app/features/cart/domain/entites/add_order.dart';
-import 'package:shop_app/features/cart/domain/entites/cart.dart';
-import 'package:shop_app/features/cart/domain/entites/update_cart.dart';
-import 'package:shop_app/features/cart/domain/usescase/add_order.dart';
-import 'package:shop_app/features/cart/domain/usescase/get_cart_use_case.dart';
-import 'package:shop_app/features/cart/domain/usescase/update_cart.dart';
-import 'package:shop_app/features/home_data/domain/usescase/add_or_remove_cart_use_case.dart';
+import 'package:shop_app/features/cart/domain/entities/add_order.dart';
+import 'package:shop_app/features/cart/domain/entities/cart.dart';
+import 'package:shop_app/features/cart/domain/entities/update_cart.dart';
+import 'package:shop_app/features/cart/domain/usecases/add_order.dart';
+import 'package:shop_app/features/cart/domain/usecases/get_cart_use_case.dart';
+import 'package:shop_app/features/cart/domain/usecases/update_cart.dart';
+import 'package:shop_app/features/home_data/domain/usecases/add_or_remove_cart_use_case.dart';
 
 part 'cart_state.dart';
 
@@ -55,10 +55,7 @@ class CartCubit extends Cubit<CartState> {
     result.fold((l) {
       emit(GetCartErrorState(l.message));
     }, (r) {
-      print('aaaaaa5555a55aa55aa885656574488848448488455aa5a');
-      print(r);
       cart = r;
-      print(r.subTotal);
       emit(GetCartSuccessState(r));
     });
   }
@@ -71,9 +68,6 @@ class CartCubit extends Cubit<CartState> {
     result.fold((l) {
       emit(AddOrderErrorState(l.message));
     }, (r) {
-      print('aaaaaa5555a55aa55aa885656574488848448488455aa5a');
-      print(r);
-      print(r.points);
       emit(AddOrderSuccessState(r));
     });
   }
@@ -89,12 +83,8 @@ class CartCubit extends Cubit<CartState> {
     await addOrRemoveCartUseCase(AddOrRemoveCartParameters(id: id));
     result.fold((l) {
       emit(RemoveItemErrorState(l.message));
-      print('Error //////////////////////848448488455aa5a');
 
-      print(l);
     }, (r) {
-      print('aaaaaa5555a55aa55aa885656574488848448488455aa5a');
-      print(r);
       getCartData();
       emit(RemoveItemSuccessState());
     });
@@ -111,14 +101,10 @@ class CartCubit extends Cubit<CartState> {
 
     result.fold((l)
     {
-      print(l.message);
       emit(UpdateCartErrorState(l.message));
     }, (r)
     {
-      print(r);
       updateCart = r;
-      print('update cart Successfully');
-      print(updateCart.quantity);
       getCartData();
       emit(UpdateCartSuccessState(r));
     });

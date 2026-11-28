@@ -1,17 +1,16 @@
-import 'package:dio/dio.dart';
+import 'package:shop_app/core/network/dio_client.dart';
 import 'package:shop_app/core/error/exception.dart';
 import 'package:shop_app/core/network/api_constant.dart';
 import 'package:shop_app/core/network/error_message_model.dart';
-import 'package:shop_app/core/utils/dummy/constant.dart';
 import 'package:shop_app/features/Setting/data/model/add_complaint_model.dart';
 import 'package:shop_app/features/Setting/data/model/cansel_order_model.dart';
 import 'package:shop_app/features/Setting/data/model/get_order_model.dart';
 import 'package:shop_app/features/Setting/data/model/log_out_model.dart';
 import 'package:shop_app/features/Setting/data/model/notification_model.dart';
 import 'package:shop_app/features/Setting/data/model/profile_model.dart';
-import 'package:shop_app/features/Setting/domain/usescase/add_complaint_use_case.dart';
-import 'package:shop_app/features/Setting/domain/usescase/cansel_order_use_case.dart';
-import 'package:shop_app/features/Setting/domain/usescase/notification_use_case.dart';
+import 'package:shop_app/features/Setting/domain/usecases/add_complaint_use_case.dart';
+import 'package:shop_app/features/Setting/domain/usecases/cansel_order_use_case.dart';
+import 'package:shop_app/features/Setting/domain/usecases/notification_use_case.dart';
 
 abstract class SettingBaseRemoteDataSource
 {
@@ -29,20 +28,9 @@ class SettingRemoteDataSource extends SettingBaseRemoteDataSource
   @override
   Future<ProfileModel> getProfileData() async
   {
-    final response = await Dio(BaseOptions(
-        receiveDataWhenStatusError: true,
-        baseUrl: ApiConstant.baseUrl,
-        headers:
-        {
-          'Content-Type': 'application/json',
-          'lang': 'en',
-          "Authorization":token,
-        }
-    )).get(ApiConstant.getDataProfile);
-    print(response);
+    final response = await DioClient.api.get(ApiConstant.getDataProfile);
     if(response.data['status'] == true)
     {
-      print('getProfileData*********************************');
       return ProfileModel.fromJson(response.data['data']);
     }else
     {
@@ -53,21 +41,10 @@ class SettingRemoteDataSource extends SettingBaseRemoteDataSource
   @override
   Future<List<NotificationModel>> getNotificationData(NotificationDataParameters parameters) async
   {
-    final response = await Dio(BaseOptions(
-        receiveDataWhenStatusError: true,
-        baseUrl: ApiConstant.baseUrl,
-        headers:
-        {
-          'Content-Type': 'application/json',
-          'lang': 'en',
-          "Authorization":parameters.token,
-        }
-    )).get(ApiConstant.getNotifications);
+    final response = await DioClient.api.get(ApiConstant.getNotifications);
 
-    print(response);
     if(response.data['status'] == true)
     {
-      print('getNotificationData*********************************');
       return List<NotificationModel>.from((response.data['data']['data'] as List).map((e) => NotificationModel.fromJson(e)));
     }else
     {
@@ -78,17 +55,7 @@ class SettingRemoteDataSource extends SettingBaseRemoteDataSource
   @override
   Future<List<GetOrderModel>> getOrder() async
   {
-    final response = await Dio(BaseOptions(
-        receiveDataWhenStatusError: false,
-        baseUrl: ApiConstant.baseUrl,
-        headers:
-        {
-          'Content-Type': 'application/json',
-          'lang': 'en',
-          "Authorization":token,
-        }
-    )).get(ApiConstant.getOrder);
-    print(response);
+    final response = await DioClient.api.get(ApiConstant.getOrder);
 
     if(response.data['status'] == true)
     {
@@ -102,20 +69,10 @@ class SettingRemoteDataSource extends SettingBaseRemoteDataSource
   @override
   Future<LogOutModel> logOut() async
   {
-    final response = await Dio(BaseOptions(
-        receiveDataWhenStatusError: true,
-        baseUrl: ApiConstant.baseUrl,
-        headers:
-        {
-          'Content-Type': 'application/json',
-          'lang': 'en',
-          "Authorization":token,
-        }
-    )).post(ApiConstant.logOut , data:
+    final response = await DioClient.api.post(ApiConstant.logOut , data:
     {
       'fcm_token':'SomeFcmToken',
     });
-    print(response);
 
     if(response.data['status'])
     {
@@ -130,17 +87,7 @@ class SettingRemoteDataSource extends SettingBaseRemoteDataSource
   @override
   Future<CanselOrderModel> canselOrder(CanselOrderParameters parameter) async
   {
-    final response = await Dio(BaseOptions(
-        receiveDataWhenStatusError: true,
-        baseUrl: ApiConstant.baseUrl,
-        headers:
-        {
-          'Content-Type': 'application/json',
-          'lang': 'en',
-          "Authorization":token,
-        }
-    )).get(ApiConstant.canselOrder(parameter.orderId));
-    print(response);
+    final response = await DioClient.api.get(ApiConstant.canselOrder(parameter.orderId));
     if(response.data['status'])
     {
       return CanselOrderModel.fromJson(response.data['data']);
@@ -153,15 +100,7 @@ class SettingRemoteDataSource extends SettingBaseRemoteDataSource
   @override
   Future<AddComplaintModel> addComplaint(AddComplaintParameters parameter)async
   {
-    final response = await Dio(BaseOptions(
-        receiveDataWhenStatusError: true,
-        baseUrl: ApiConstant.baseUrl,
-        headers:
-        {
-          'Content-Type': 'application/json',
-          'lang': 'en',
-        }
-    )).post(ApiConstant.addComplaint , data:
+    final response = await DioClient.api.post(ApiConstant.addComplaint , data:
     {
       'name': 'ahmed',
       'phone': '22111',

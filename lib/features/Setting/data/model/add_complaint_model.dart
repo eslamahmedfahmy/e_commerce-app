@@ -1,4 +1,4 @@
-import 'package:shop_app/features/Setting/domain/entites/add_complaint.dart';
+import 'package:shop_app/features/Setting/domain/entities/add_complaint.dart';
 
 class AddComplaintModel extends AddComplaint {
   const AddComplaintModel({required super.id, required super.message});

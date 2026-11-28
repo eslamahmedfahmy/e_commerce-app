@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:shop_app/core/services/services_locator.dart';
-import 'package:shop_app/core/utils/dummy/app_color.dart';
-import 'package:shop_app/core/utils/dummy/app_string.dart';
-import 'package:shop_app/core/utils/dummy/component_in_general.dart';
-import 'package:shop_app/core/utils/dummy/constant.dart';
+import 'package:shop_app/core/utils/common/app_color.dart';
+import 'package:shop_app/core/utils/common/app_string.dart';
+import 'package:shop_app/core/utils/common/component_in_general.dart';
+import 'package:shop_app/core/utils/common/constant.dart';
 import 'package:shop_app/features/authentication/presentation/controller/register_cubit.dart';
 import 'package:shop_app/features/authentication/presentation/screens/login_screen.dart';
 import 'package:shop_app/features/home_data/presentation/screens/bottom_nav_screen.dart';
@@ -73,6 +73,7 @@ class SignUpScreen extends StatelessWidget
                                 {
                                   return 'Please enter your name';
                                 }
+ return null;
                               },
                               hint: AppString.name.toLowerCase(),
                               prefix: Icons.supervised_user_circle_outlined,
@@ -109,6 +110,7 @@ class SignUpScreen extends StatelessWidget
                                 {
                                   return 'Please enter your email';
                                 }
+ return null;
                               },
                               hint: AppString.email.toLowerCase(),
                               prefix: Icons.email,
@@ -151,6 +153,7 @@ class SignUpScreen extends StatelessWidget
                                 {
                                   return 'Please enter your password';
                                 }
+ return null;
                               },
                               hint: 'password',
                               borderRadius: BorderRadius.circular(24.r),
@@ -185,6 +188,7 @@ class SignUpScreen extends StatelessWidget
                                 {
                                   return 'Please enter your phone';
                                 }
+ return null;
                               },
                               hint: AppString.phone.toLowerCase(),
                               prefix: Icons.phone,
@@ -211,7 +215,6 @@ class SignUpScreen extends StatelessWidget
                                 name: nameController.text,
                                 phone: phoneController.text,
                               );
-                              print('aaaaaaaaaaaaaaaa');
                             }
                           },
                           background: Colors.white,

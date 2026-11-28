@@ -1,9 +1,9 @@
-import 'package:dio/dio.dart';
+import 'package:shop_app/core/network/dio_client.dart';
 import 'package:shop_app/core/network/api_constant.dart';
 import 'package:shop_app/features/google_map/data/model/place_details_model.dart';
 import 'package:shop_app/features/google_map/data/model/search_maps_model.dart';
-import 'package:shop_app/features/google_map/domain/usescase/place_details_google_maps.dart';
-import 'package:shop_app/features/google_map/domain/usescase/search_google_maps_use_case.dart';
+import 'package:shop_app/features/google_map/domain/usecases/place_details_google_maps.dart';
+import 'package:shop_app/features/google_map/domain/usecases/search_google_maps_use_case.dart';
 
 abstract class GoogleMapBaseRemoteDataSource
 {
@@ -17,13 +17,7 @@ class GoogleMapRemoteDataSource extends GoogleMapBaseRemoteDataSource
   Future<List<SearchMapsModel>> searchInGoogleMaps(SearchMapsParameters parameters)async
   {
 
-    final response = await Dio(
-      BaseOptions(
-        receiveDataWhenStatusError: true,
-        connectTimeout: 20*1000,
-        receiveTimeout: 20*1000,
-      ),
-    ).get(ApiConstant.searchInGoogleMaps , queryParameters:
+    final response = await DioClient.external.get(ApiConstant.searchInGoogleMaps , queryParameters:
     {
       'input': parameters.place,
       'types':'address',
@@ -32,15 +26,12 @@ class GoogleMapRemoteDataSource extends GoogleMapBaseRemoteDataSource
       'sessiontoken':parameters.sessionToken,
     });
 
-    print(response);
 
     if(response.statusCode == 200)
     {
-      print("I am in google maps  data source success **************************************************************");
       return List<SearchMapsModel>.from((response.data["predictions"]as List).map((e) => SearchMapsModel.fromJson(e)));
     }else
     {
-      print("I am in google maps data source error**************************************************************");
       return [];
     }
 
@@ -51,13 +42,7 @@ class GoogleMapRemoteDataSource extends GoogleMapBaseRemoteDataSource
   Future<PlaceDetailsModel> getPlaceDetailsInGoogleMaps(PlaceDetailsParameters parameters) async
   {
 
-    final response = await Dio(
-      BaseOptions(
-        receiveDataWhenStatusError: true,
-        connectTimeout: 20*1000,
-        receiveTimeout: 20*1000,
-      ),
-    ).get(ApiConstant.placeDetailsInGoogleMaps , queryParameters:
+    final response = await DioClient.external.get(ApiConstant.placeDetailsInGoogleMaps , queryParameters:
     {
       'place_id': parameters.placeId,
       'fields':'geometry',
@@ -65,15 +50,12 @@ class GoogleMapRemoteDataSource extends GoogleMapBaseRemoteDataSource
       'sessiontoken':parameters.sessionToken,
     });
 
-    print(response);
 
     if(response.statusCode == 200)
     {
-      print("I am in Place Details google maps  data source success **************************************************************");
       return PlaceDetailsModel.fromJson(response.data['result']['geometry']['location']);
     }else
     {
-      print("I am in google maps data source error**************************************************************");
       throw Exception('place location error');
     }
 

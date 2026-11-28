@@ -1,4 +1,4 @@
-import 'package:shop_app/features/Setting/domain/entites/ger_order.dart';
+import 'package:shop_app/features/Setting/domain/entities/ger_order.dart';
 
 class GetOrderModel extends GetOrder {
   const GetOrderModel({

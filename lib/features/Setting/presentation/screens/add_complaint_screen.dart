@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:shop_app/core/services/services_locator.dart';
-import 'package:shop_app/core/utils/dummy/app_color.dart';
-import 'package:shop_app/core/utils/dummy/app_string.dart';
-import 'package:shop_app/core/utils/dummy/component_in_general.dart';
-import 'package:shop_app/core/utils/dummy/constant.dart';
+import 'package:shop_app/core/utils/common/app_color.dart';
+import 'package:shop_app/core/utils/common/app_string.dart';
+import 'package:shop_app/core/utils/common/component_in_general.dart';
+import 'package:shop_app/core/utils/common/constant.dart';
 import 'package:shop_app/features/Setting/presentation/controller/setting_cubit.dart';
 import 'package:shop_app/features/home_data/presentation/screens/bottom_nav_screen.dart';
 
@@ -93,6 +93,7 @@ class AddComplaintScreen extends StatelessWidget {
                       if (value!.isEmpty) {
                         return 'please enter your complaint';
                       }
+ return null;
                     }
                 ),
                 SizedBox(height: 50.h,),
@@ -113,7 +114,6 @@ class AddComplaintScreen extends StatelessWidget {
                         if (formState.currentState!.validate())
                         {
                           SettingCubit.get(context).addComplaint(message: complaintController.text);
-                          print('aaaaaaaaaaaaaaaa');
                         }
                       },
                       background: Colors.white,

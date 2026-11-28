@@ -1,4 +1,4 @@
-import 'package:shop_app/features/favorite/domain/entites/product_item_favorite.dart';
+import 'package:shop_app/features/favorite/domain/entities/product_item_favorite.dart';
 
 class ProductItemFavoriteModel extends ProductItemFavorite
 {

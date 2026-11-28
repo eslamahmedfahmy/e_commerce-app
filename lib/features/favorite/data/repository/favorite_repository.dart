@@ -3,7 +3,7 @@ import 'package:shop_app/core/error/exception.dart';
 import 'package:shop_app/core/error/failure.dart';
 import 'package:shop_app/features/favorite/data/datasource/favorite_data_source.dart';
 import 'package:shop_app/features/favorite/domain/baserepository/favorite_base_repository.dart';
-import 'package:shop_app/features/favorite/domain/entites/favorite.dart';
+import 'package:shop_app/features/favorite/domain/entities/favorite.dart';
 
 class FavoriteRepository extends FavoriteBaseRepository
 {
@@ -18,11 +18,9 @@ class FavoriteRepository extends FavoriteBaseRepository
 
     try
     {
-      print(result);
       return Right(result);
     }on ServerException catch(failure)
     {
-      print('errrrrrrorrrrrrrrrrr');
       return Left(ServerFailure(failure.errorMessageModel.message));
     }
 

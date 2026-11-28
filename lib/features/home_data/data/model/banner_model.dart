@@ -1,5 +1,5 @@
 
-import 'package:shop_app/features/home_data/domain/entites/banner.dart';
+import 'package:shop_app/features/home_data/domain/entities/banner.dart';
 
 class BannerModel extends BannerData {
   BannerModel({

@@ -1,5 +1,5 @@
 import 'package:shop_app/features/cart/data/model/product_Item_model.dart';
-import 'package:shop_app/features/cart/domain/entites/cart_items.dart';
+import 'package:shop_app/features/cart/domain/entities/cart_items.dart';
 
 class CartItemModel extends CartItem{
   const CartItemModel({

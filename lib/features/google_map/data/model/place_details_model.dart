@@ -1,4 +1,4 @@
-import 'package:shop_app/features/google_map/domain/entites/place_details_google_maps.dart';
+import 'package:shop_app/features/google_map/domain/entities/place_details_google_maps.dart';
 
 class PlaceDetailsModel extends PlaceDetailsGoogleMaps {
   const PlaceDetailsModel({required super.lat, required super.long});

@@ -1,5 +1,5 @@
 import 'package:shop_app/features/authentication/data/model/data_model.dart';
-import 'package:shop_app/features/authentication/domain/entites/auth.dart';
+import 'package:shop_app/features/authentication/domain/entities/auth.dart';
 
 class AuthModel extends Authentication {
   const AuthModel({

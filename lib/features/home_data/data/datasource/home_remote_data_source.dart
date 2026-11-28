@@ -1,8 +1,7 @@
-import 'package:dio/dio.dart';
+import 'package:shop_app/core/network/dio_client.dart';
 import 'package:shop_app/core/error/exception.dart';
 import 'package:shop_app/core/network/api_constant.dart';
 import 'package:shop_app/core/network/error_message_model.dart';
-import 'package:shop_app/core/utils/dummy/constant.dart';
 import 'package:shop_app/features/home_data/data/model/add_favorite_model.dart';
 import 'package:shop_app/features/home_data/data/model/add_to_cart.dart';
 import 'package:shop_app/features/home_data/data/model/banner_model.dart';
@@ -10,11 +9,11 @@ import 'package:shop_app/features/home_data/data/model/categoris_model.dart';
 import 'package:shop_app/features/home_data/data/model/product_details_model.dart';
 import 'package:shop_app/features/home_data/data/model/product_model.dart';
 import 'package:shop_app/features/home_data/data/model/search_model.dart';
-import 'package:shop_app/features/home_data/domain/usescase/add_or_remove_cart_use_case.dart';
-import 'package:shop_app/features/home_data/domain/usescase/add_or_remove_favorite_use_case.dart';
-import 'package:shop_app/features/home_data/domain/usescase/categories_details_use_case.dart';
-import 'package:shop_app/features/home_data/domain/usescase/product_detail_use_case.dart';
-import 'package:shop_app/features/home_data/domain/usescase/search_use_case.dart';
+import 'package:shop_app/features/home_data/domain/usecases/add_or_remove_cart_use_case.dart';
+import 'package:shop_app/features/home_data/domain/usecases/add_or_remove_favorite_use_case.dart';
+import 'package:shop_app/features/home_data/domain/usecases/categories_details_use_case.dart';
+import 'package:shop_app/features/home_data/domain/usecases/product_detail_use_case.dart';
+import 'package:shop_app/features/home_data/domain/usecases/search_use_case.dart';
 
 abstract class BaseHomeRemoteDataSource
 {
@@ -33,21 +32,10 @@ class HomeRemoteDatSource extends BaseHomeRemoteDataSource
   @override
   Future<List<BannerModel>> getBannerData() async
   {
-    final response = await Dio(BaseOptions(
-        baseUrl: ApiConstant.baseUrl,
-        receiveDataWhenStatusError: true,
-        headers:
-        {
-          'Content-Type': 'application/json',
-          'lang': 'en',
-          "Authorization":token,
-        }
-    )).get(ApiConstant.banner);
-    print(response);
+    final response = await DioClient.api.get(ApiConstant.banner);
 
     if(response.data['status'] == true)
     {
-      print('***********  banner *************');
       return List<BannerModel>.from((response.data["data"]["banners"]as List).map((e) => BannerModel.fromJson(e)));
     }else
     {
@@ -61,22 +49,11 @@ class HomeRemoteDatSource extends BaseHomeRemoteDataSource
   @override
   Future<List<CategoriesModel>> getCategoriesData() async
   {
-    final response = await Dio(BaseOptions(
-        baseUrl: ApiConstant.baseUrl,
-        receiveDataWhenStatusError: true,
-        headers:
-        {
-          'Content-Type': 'application/json',
-          'lang': 'en',
-          "Authorization":token,
-        }
-    )).get(ApiConstant.categories);
-    print(response);
+    final response = await DioClient.api.get(ApiConstant.categories);
 
 
     if(response.data['status'] == true)
     {
-      print('***********  Categories *************');
       return List<CategoriesModel>.from((response.data['data']['data'] as List).map((e) => CategoriesModel.fromJson(e)));
     }else
     {
@@ -89,23 +66,12 @@ class HomeRemoteDatSource extends BaseHomeRemoteDataSource
   @override
   Future<List<ProductModel>> getProductData() async
   {
-    final response = await Dio(BaseOptions(
-        baseUrl: ApiConstant.baseUrl,
-        receiveDataWhenStatusError: true,
-        headers:
-        {
-          'Content-Type': 'application/json',
-          'lang': 'en',
-          "Authorization":token,
-        }
-    )).get(ApiConstant.product);
-    print(response);
+    final response = await DioClient.api.get(ApiConstant.product);
 
 
 
     if(response.data['status'] == true)
     {
-      print('***********  product *************');
       return List<ProductModel>.from((response.data["data"]["products"] as List).map((e) => ProductModel.fromJson(e)));
     }else
     {
@@ -117,23 +83,12 @@ class HomeRemoteDatSource extends BaseHomeRemoteDataSource
   @override
   Future<AddFavoriteModel> addFavoriteItem(AddOrRemoveFavoriteParameters parameters) async
   {
-    final response = await Dio(BaseOptions(
-        receiveDataWhenStatusError: true,
-        baseUrl: ApiConstant.baseUrl,
-        headers:
-        {
-          'Content-Type': 'application/json',
-          'lang': 'en',
-          "Authorization":token,
-        }
-    )).post(ApiConstant.addFavorite, data: {
+    final response = await DioClient.api.post(ApiConstant.addFavorite, data: {
       'product_id': parameters.id,
     } );
-    print(response);
 
     if(response.data['status'])
     {
-      print('Add Favorite ********************************');
       return AddFavoriteModel.fromJson(response.data['data']['product']);
     }else
     {
@@ -144,23 +99,12 @@ class HomeRemoteDatSource extends BaseHomeRemoteDataSource
   @override
   Future<AddCartModel> addCartItem(AddOrRemoveCartParameters parameters) async
   {
-    final response = await Dio(BaseOptions(
-        receiveDataWhenStatusError: true,
-        baseUrl: ApiConstant.baseUrl,
-        headers:
-        {
-          'Content-Type': 'application/json',
-          'lang': 'en',
-          "Authorization":token,
-        }
-    )).post(ApiConstant.addCart, data: {
+    final response = await DioClient.api.post(ApiConstant.addCart, data: {
       'product_id': parameters.id,
     } );
-    print(response);
 
     if(response.data['status'])
     {
-      print('Add Cart ********************************');
       return AddCartModel.fromJson(response.data['data']['product']);
     }else
     {
@@ -171,23 +115,12 @@ class HomeRemoteDatSource extends BaseHomeRemoteDataSource
   @override
   Future<List<SearchModel>> searchAboutItem(SearchParameters parameters) async
   {
-    final response = await Dio(BaseOptions(
-        receiveDataWhenStatusError: true,
-        baseUrl: ApiConstant.baseUrl,
-        headers:
-        {
-          'Content-Type': 'application/json',
-          'lang': 'en',
-          "Authorization":token,
-        }
-    )).post(ApiConstant.search, data: {
+    final response = await DioClient.api.post(ApiConstant.search, data: {
       'text': parameters.text,
     } );
-    print(response);
 
     if(response.data['status'])
     {
-      print('Search  ********************************');
       return List<SearchModel>.from((response.data['data']['data'] as List).map((e) => SearchModel.fromJson(e)));
     }else
     {
@@ -198,21 +131,10 @@ class HomeRemoteDatSource extends BaseHomeRemoteDataSource
   @override
   Future<ProductDetailsModel> getProductDetails(ProductDetailsParameters parameters) async
   {
-    final response = await Dio(BaseOptions(
-        receiveDataWhenStatusError: true,
-        baseUrl: ApiConstant.baseUrl,
-        headers:
-        {
-          'Content-Type': 'application/json',
-          'lang': 'en',
-          "Authorization":token,
-        }
-
-    )).get(ApiConstant.getProductDetails(parameters.productId));
+    final response = await DioClient.api.get(ApiConstant.getProductDetails(parameters.productId));
 
     if(response.data['status'])
     {
-      print('Product Details  ********************************');
       return ProductDetailsModel.fromJson(response.data['data']);
     }else
     {
@@ -225,21 +147,10 @@ class HomeRemoteDatSource extends BaseHomeRemoteDataSource
   Future<List<ProductModel>> getCategoriesDetails(CategoriesDetailsParameters parameters)async
   {
     {
-      final response = await Dio(BaseOptions(
-          receiveDataWhenStatusError: true,
-          baseUrl: ApiConstant.baseUrl,
-          headers:
-          {
-            'Content-Type': 'application/json',
-            'lang': 'en',
-            "Authorization":token,
-          }
-
-      )).get(ApiConstant.getCategoriesDetails(parameters.categoriesId));
+      final response = await DioClient.api.get(ApiConstant.getCategoriesDetails(parameters.categoriesId));
 
       if(response.data['status'])
       {
-        print('Product Details  ********************************');
         return List<ProductModel>.from((response.data['data']['data']as List).map((e) => ProductModel.fromJson(e)));
       }else
       {

@@ -1,4 +1,4 @@
-import 'package:shop_app/features/authentication/domain/entites/data.dart';
+import 'package:shop_app/features/authentication/domain/entities/data.dart';
 
 class DataModel extends Data {
   const DataModel({

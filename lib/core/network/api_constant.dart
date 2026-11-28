@@ -1,6 +1,10 @@
 class ApiConstant
 {
-  static const String baseUrl = 'https://student.valuxapps.com/api/';
+  // Override with --dart-define=API_BASE_URL=<url> (for example a local mock server).
+  static const String baseUrl = String.fromEnvironment(
+    'API_BASE_URL',
+    defaultValue: 'https://student.valuxapps.com/api/',
+  );
 
   static const String signIn = 'login';
 
@@ -52,7 +56,8 @@ class ApiConstant
 
   static  String placeDetailsInGoogleMaps = 'https://maps.googleapis.com/maps/api/place/details/json';
 
-  static const String apiKeyGoogleMaps = 'jjdfasfdfjdjndjdfasjdfjdfjfsdkjl';
+  // Pass at build/run time: --dart-define=GOOGLE_MAPS_API_KEY=<your key>
+  static const String apiKeyGoogleMaps = String.fromEnvironment('GOOGLE_MAPS_API_KEY');
 
 
 
