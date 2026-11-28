@@ -1,3 +1,4 @@
+import 'package:shop_app/core/utils/dummy/token_storage.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:shop_app/core/services/services_locator.dart';
@@ -16,7 +17,7 @@ void main() async {
   await ScreenUtil.ensureScreenSize();
 
   Widget widget;
-  token = PreferenceUtils.getString(SharedKeys.token);
+  token = await TokenStorage.read();
 
   (token == '') ? widget = LoginScreen() : widget = const BottomNavScreen(currentIndex: null,);
 

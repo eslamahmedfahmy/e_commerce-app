@@ -1,9 +1,9 @@
+import 'package:shop_app/core/utils/dummy/token_storage.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shop_app/core/utils/dummy/constant.dart';
-import 'package:shop_app/core/utils/dummy/shared%20_pref.dart';
 import 'package:shop_app/features/authentication/domain/entites/auth.dart';
 import 'package:shop_app/features/authentication/domain/usecase/sign_up.dart';
 
@@ -55,7 +55,7 @@ class RegisterCubit extends Cubit<RegisterState>
     },
             (r) {
           registerCubit = r;
-          PreferenceUtils.setString(SharedKeys.token, r.data!.token);
+          TokenStorage.write(r.data!.token);
           token = r.data!.token;
           emit(ShopRegisterSuccessState(r));
         }

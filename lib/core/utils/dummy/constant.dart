@@ -1,5 +1,5 @@
+import 'package:shop_app/core/utils/dummy/token_storage.dart';
 import 'package:flutter/material.dart';
-import 'package:shop_app/core/utils/dummy/shared%20_pref.dart';
 import 'package:shop_app/features/authentication/presentation/screens/login_screen.dart';
 
 String token = '';
@@ -41,13 +41,10 @@ Widget customAlertDialog({
 
 void signOut(context)
 {
-  PreferenceUtils.removeData(
-      SharedKeys.token).then((value)
+  TokenStorage.delete().then((_)
   {
-    if(value)
-    {
-      navigateAndRemove(context, LoginScreen());
-    }
+    token = '';
+    navigateAndRemove(context, LoginScreen());
   });
 
 }
