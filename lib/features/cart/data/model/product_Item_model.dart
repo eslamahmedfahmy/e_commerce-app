@@ -1,4 +1,4 @@
-import 'package:shop_app/features/cart/domain/entites/product.dart';
+import 'package:shop_app/features/cart/domain/entities/product.dart';
 
 class ProductItemModel extends ProductItem {
   const ProductItemModel({

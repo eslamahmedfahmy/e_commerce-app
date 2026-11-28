@@ -9,11 +9,11 @@ import 'package:shop_app/features/home_data/data/model/categoris_model.dart';
 import 'package:shop_app/features/home_data/data/model/product_details_model.dart';
 import 'package:shop_app/features/home_data/data/model/product_model.dart';
 import 'package:shop_app/features/home_data/data/model/search_model.dart';
-import 'package:shop_app/features/home_data/domain/usescase/add_or_remove_cart_use_case.dart';
-import 'package:shop_app/features/home_data/domain/usescase/add_or_remove_favorite_use_case.dart';
-import 'package:shop_app/features/home_data/domain/usescase/categories_details_use_case.dart';
-import 'package:shop_app/features/home_data/domain/usescase/product_detail_use_case.dart';
-import 'package:shop_app/features/home_data/domain/usescase/search_use_case.dart';
+import 'package:shop_app/features/home_data/domain/usecases/add_or_remove_cart_use_case.dart';
+import 'package:shop_app/features/home_data/domain/usecases/add_or_remove_favorite_use_case.dart';
+import 'package:shop_app/features/home_data/domain/usecases/categories_details_use_case.dart';
+import 'package:shop_app/features/home_data/domain/usecases/product_detail_use_case.dart';
+import 'package:shop_app/features/home_data/domain/usecases/search_use_case.dart';
 
 abstract class BaseHomeRemoteDataSource
 {

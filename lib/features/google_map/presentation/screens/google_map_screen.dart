@@ -6,14 +6,14 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:shop_app/core/services/services_locator.dart';
-import 'package:shop_app/core/utils/dummy/app_color.dart';
-import 'package:shop_app/core/utils/dummy/constant.dart';
+import 'package:shop_app/core/utils/common/app_color.dart';
+import 'package:shop_app/core/utils/common/constant.dart';
 import 'package:shop_app/features/cart/presentation/screens/cart_screen.dart';
-import 'package:shop_app/features/google_map/domain/entites/place_details_google_maps.dart';
-import 'package:shop_app/features/google_map/domain/entites/search_maps.dart';
+import 'package:shop_app/features/google_map/domain/entities/place_details_google_maps.dart';
+import 'package:shop_app/features/google_map/domain/entities/search_maps.dart';
 import 'package:shop_app/features/google_map/presentation/component/location_helper.dart';
 import 'package:shop_app/features/google_map/presentation/component/placeItem_widget.dart';
-import 'package:shop_app/features/google_map/presentation/conroller/google_maps_cubit.dart';
+import 'package:shop_app/features/google_map/presentation/controller/google_maps_cubit.dart';
 import 'package:uuid/uuid.dart';
 
 class GoogleMapScreen extends StatefulWidget {

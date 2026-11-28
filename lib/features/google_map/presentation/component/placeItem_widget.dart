@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:shop_app/core/utils/dummy/app_color.dart';
-import 'package:shop_app/features/google_map/domain/entites/search_maps.dart';
+import 'package:shop_app/core/utils/common/app_color.dart';
+import 'package:shop_app/features/google_map/domain/entities/search_maps.dart';
 
 class PlaceItemWidget extends StatelessWidget {
   final SearchMaps placeSuggestion;

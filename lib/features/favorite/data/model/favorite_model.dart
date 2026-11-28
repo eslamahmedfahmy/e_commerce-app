@@ -1,5 +1,5 @@
 import 'package:shop_app/features/favorite/data/model/product_item_favorite_model.dart';
-import 'package:shop_app/features/favorite/domain/entites/favorite.dart';
+import 'package:shop_app/features/favorite/domain/entities/favorite.dart';
 
 class GetFavoriteModel extends Favorite
 {

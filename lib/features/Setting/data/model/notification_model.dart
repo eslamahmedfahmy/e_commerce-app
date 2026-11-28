@@ -1,4 +1,4 @@
-import 'package:shop_app/features/Setting/domain/entites/notifications.dart';
+import 'package:shop_app/features/Setting/domain/entities/notifications.dart';
 
 class NotificationModel extends Notifications {
   const NotificationModel({required super.title, required super.message});

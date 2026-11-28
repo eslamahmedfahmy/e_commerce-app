@@ -1,5 +1,5 @@
 
-import 'package:shop_app/features/home_data/domain/entites/product_details.dart';
+import 'package:shop_app/features/home_data/domain/entities/product_details.dart';
 
 class ProductDetailsModel extends ProductDetails {
   const ProductDetailsModel({

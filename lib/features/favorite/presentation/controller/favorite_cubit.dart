@@ -3,9 +3,9 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shop_app/core/base_use_case/base_use_case.dart';
-import 'package:shop_app/features/favorite/domain/entites/favorite.dart';
-import 'package:shop_app/features/favorite/domain/usescase/get_favorite_use_case.dart';
-import 'package:shop_app/features/home_data/domain/usescase/add_or_remove_favorite_use_case.dart';
+import 'package:shop_app/features/favorite/domain/entities/favorite.dart';
+import 'package:shop_app/features/favorite/domain/usecases/get_favorite_use_case.dart';
+import 'package:shop_app/features/home_data/domain/usecases/add_or_remove_favorite_use_case.dart';
 
 part 'favorite_state.dart';
 

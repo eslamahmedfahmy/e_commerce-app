@@ -1,4 +1,4 @@
-import 'package:shop_app/features/cart/domain/entites/add_order.dart';
+import 'package:shop_app/features/cart/domain/entities/add_order.dart';
 
 class AddOrderModel extends AddOrder {
   AddOrderModel({

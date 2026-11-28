@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:shop_app/core/utils/dummy/app_color.dart';
-import 'package:shop_app/core/utils/dummy/app_string.dart';
+import 'package:shop_app/core/utils/common/app_color.dart';
+import 'package:shop_app/core/utils/common/app_string.dart';
 import 'package:shop_app/features/home_data/presentation/components/banner_component.dart';
 import 'package:shop_app/features/home_data/presentation/components/categories_component.dart';
 import 'package:shop_app/features/home_data/presentation/components/product_component.dart';

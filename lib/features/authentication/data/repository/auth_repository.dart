@@ -3,7 +3,7 @@ import 'package:shop_app/core/error/exception.dart';
 import 'package:shop_app/core/error/failure.dart';
 import 'package:shop_app/features/authentication/data/datasource/auth.dart';
 import 'package:shop_app/features/authentication/domain/base_repository/auth.dart';
-import 'package:shop_app/features/authentication/domain/entites/auth.dart';
+import 'package:shop_app/features/authentication/domain/entities/auth.dart';
 import 'package:shop_app/features/authentication/domain/usecase/sign_in.dart';
 import 'package:shop_app/features/authentication/domain/usecase/sign_up.dart';
 

@@ -3,9 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:shop_app/core/services/services_locator.dart';
-import 'package:shop_app/core/utils/dummy/app_color.dart';
-import 'package:shop_app/core/utils/dummy/app_string.dart';
-import 'package:shop_app/core/utils/dummy/component_in_general.dart';
+import 'package:shop_app/core/utils/common/app_color.dart';
+import 'package:shop_app/core/utils/common/app_string.dart';
+import 'package:shop_app/core/utils/common/component_in_general.dart';
 import 'package:shop_app/features/home_data/presentation/components/result_of_search.dart';
 import 'package:shop_app/features/home_data/presentation/controller/home_cubit.dart';
 

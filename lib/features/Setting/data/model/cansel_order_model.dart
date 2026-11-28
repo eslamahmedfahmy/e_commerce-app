@@ -1,4 +1,4 @@
-import 'package:shop_app/features/Setting/domain/entites/cansel_order.dart';
+import 'package:shop_app/features/Setting/domain/entities/cansel_order.dart';
 
 class CanselOrderModel extends CanselOrder {
   const CanselOrderModel({

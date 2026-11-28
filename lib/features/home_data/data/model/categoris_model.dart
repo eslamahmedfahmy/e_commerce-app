@@ -1,5 +1,5 @@
 
-import 'package:shop_app/features/home_data/domain/entites/categories.dart';
+import 'package:shop_app/features/home_data/domain/entities/categories.dart';
 
 class CategoriesModel extends Categories {
   CategoriesModel({

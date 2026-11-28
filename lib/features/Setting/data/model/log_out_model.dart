@@ -1,4 +1,4 @@
-import 'package:shop_app/features/Setting/domain/entites/logout.dart';
+import 'package:shop_app/features/Setting/domain/entities/logout.dart';
 
 class LogOutModel extends LogOut {
   const LogOutModel({

@@ -3,13 +3,13 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shop_app/core/base_use_case/base_use_case.dart';
-import 'package:shop_app/features/cart/domain/entites/add_order.dart';
-import 'package:shop_app/features/cart/domain/entites/cart.dart';
-import 'package:shop_app/features/cart/domain/entites/update_cart.dart';
-import 'package:shop_app/features/cart/domain/usescase/add_order.dart';
-import 'package:shop_app/features/cart/domain/usescase/get_cart_use_case.dart';
-import 'package:shop_app/features/cart/domain/usescase/update_cart.dart';
-import 'package:shop_app/features/home_data/domain/usescase/add_or_remove_cart_use_case.dart';
+import 'package:shop_app/features/cart/domain/entities/add_order.dart';
+import 'package:shop_app/features/cart/domain/entities/cart.dart';
+import 'package:shop_app/features/cart/domain/entities/update_cart.dart';
+import 'package:shop_app/features/cart/domain/usecases/add_order.dart';
+import 'package:shop_app/features/cart/domain/usecases/get_cart_use_case.dart';
+import 'package:shop_app/features/cart/domain/usecases/update_cart.dart';
+import 'package:shop_app/features/home_data/domain/usecases/add_or_remove_cart_use_case.dart';
 
 part 'cart_state.dart';
 

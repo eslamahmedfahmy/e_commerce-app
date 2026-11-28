@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shop_app/core/services/services_locator.dart';
-import 'package:shop_app/core/utils/dummy/constant.dart';
+import 'package:shop_app/core/utils/common/constant.dart';
 import 'package:shop_app/features/Setting/presentation/components/notification_component.dart';
 import 'package:shop_app/features/Setting/presentation/controller/setting_cubit.dart';
 

@@ -1,5 +1,5 @@
 
-import 'package:shop_app/features/home_data/domain/entites/search.dart';
+import 'package:shop_app/features/home_data/domain/entities/search.dart';
 
 class SearchModel extends Search {
   const SearchModel({

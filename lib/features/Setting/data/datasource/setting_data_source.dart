@@ -8,9 +8,9 @@ import 'package:shop_app/features/Setting/data/model/get_order_model.dart';
 import 'package:shop_app/features/Setting/data/model/log_out_model.dart';
 import 'package:shop_app/features/Setting/data/model/notification_model.dart';
 import 'package:shop_app/features/Setting/data/model/profile_model.dart';
-import 'package:shop_app/features/Setting/domain/usescase/add_complaint_use_case.dart';
-import 'package:shop_app/features/Setting/domain/usescase/cansel_order_use_case.dart';
-import 'package:shop_app/features/Setting/domain/usescase/notification_use_case.dart';
+import 'package:shop_app/features/Setting/domain/usecases/add_complaint_use_case.dart';
+import 'package:shop_app/features/Setting/domain/usecases/cansel_order_use_case.dart';
+import 'package:shop_app/features/Setting/domain/usecases/notification_use_case.dart';
 
 abstract class SettingBaseRemoteDataSource
 {

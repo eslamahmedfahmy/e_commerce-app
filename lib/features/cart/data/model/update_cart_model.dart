@@ -1,4 +1,4 @@
-import 'package:shop_app/features/cart/domain/entites/update_cart.dart';
+import 'package:shop_app/features/cart/domain/entities/update_cart.dart';
 
 class UpdateCartModel extends UpdateCart {
   const UpdateCartModel({required super.quantity});

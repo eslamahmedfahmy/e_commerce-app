@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:shop_app/core/utils/dummy/app_color.dart';
-import 'package:shop_app/core/utils/dummy/app_string.dart';
-import 'package:shop_app/core/utils/dummy/component_in_general.dart';
-import 'package:shop_app/core/utils/dummy/constant.dart';
+import 'package:shop_app/core/utils/common/app_color.dart';
+import 'package:shop_app/core/utils/common/app_string.dart';
+import 'package:shop_app/core/utils/common/component_in_general.dart';
+import 'package:shop_app/core/utils/common/constant.dart';
 import 'package:shop_app/features/home_data/presentation/screens/bottom_nav_screen.dart';
 
 class EmptyCart extends StatelessWidget {

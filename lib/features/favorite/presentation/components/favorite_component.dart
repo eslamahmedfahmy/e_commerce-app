@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:shop_app/core/utils/dummy/app_color.dart';
+import 'package:shop_app/core/utils/common/app_color.dart';
 import 'package:shop_app/features/favorite/presentation/components/empty_favorite.dart';
 import 'package:shop_app/features/favorite/presentation/controller/favorite_cubit.dart';
 

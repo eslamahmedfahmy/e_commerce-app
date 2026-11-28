@@ -1,4 +1,4 @@
-import 'package:shop_app/features/google_map/domain/entites/search_maps.dart';
+import 'package:shop_app/features/google_map/domain/entities/search_maps.dart';
 
 class SearchMapsModel extends SearchMaps {
   SearchMapsModel({required super.description, required super.placeId});

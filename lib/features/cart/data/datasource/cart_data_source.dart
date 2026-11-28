@@ -5,7 +5,7 @@ import 'package:shop_app/core/network/error_message_model.dart';
 import 'package:shop_app/features/cart/data/model/add_order_model.dart';
 import 'package:shop_app/features/cart/data/model/cart_model.dart';
 import 'package:shop_app/features/cart/data/model/update_cart_model.dart';
-import 'package:shop_app/features/cart/domain/usescase/update_cart.dart';
+import 'package:shop_app/features/cart/domain/usecases/update_cart.dart';
 
 abstract class CartBaseRemoteDataSource
 {

@@ -3,7 +3,7 @@ import 'package:equatable/equatable.dart';
 import 'package:shop_app/core/base_use_case/base_use_case.dart';
 import 'package:shop_app/core/error/failure.dart';
 import 'package:shop_app/features/authentication/domain/base_repository/auth.dart';
-import 'package:shop_app/features/authentication/domain/entites/auth.dart';
+import 'package:shop_app/features/authentication/domain/entities/auth.dart';
 
 class SignUpUseCase extends BaseUseCase<Authentication , SignUpParameters>
 {

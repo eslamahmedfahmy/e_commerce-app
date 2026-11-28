@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:shop_app/core/network/api_constant.dart';
-import 'package:shop_app/core/utils/dummy/constant.dart';
+import 'package:shop_app/core/utils/common/constant.dart';
 
 /// Shared Dio clients, created once and reused by every data source.
 class DioClient {

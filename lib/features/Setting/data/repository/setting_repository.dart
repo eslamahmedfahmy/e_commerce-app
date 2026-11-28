@@ -3,15 +3,15 @@ import 'package:shop_app/core/error/exception.dart';
 import 'package:shop_app/core/error/failure.dart';
 import 'package:shop_app/features/Setting/data/datasource/setting_data_source.dart';
 import 'package:shop_app/features/Setting/domain/baserepository/setting_base_repository.dart';
-import 'package:shop_app/features/Setting/domain/entites/add_complaint.dart';
-import 'package:shop_app/features/Setting/domain/entites/cansel_order.dart';
-import 'package:shop_app/features/Setting/domain/entites/ger_order.dart';
-import 'package:shop_app/features/Setting/domain/entites/logout.dart';
-import 'package:shop_app/features/Setting/domain/entites/notifications.dart';
-import 'package:shop_app/features/Setting/domain/entites/profile.dart';
-import 'package:shop_app/features/Setting/domain/usescase/add_complaint_use_case.dart';
-import 'package:shop_app/features/Setting/domain/usescase/cansel_order_use_case.dart';
-import 'package:shop_app/features/Setting/domain/usescase/notification_use_case.dart';
+import 'package:shop_app/features/Setting/domain/entities/add_complaint.dart';
+import 'package:shop_app/features/Setting/domain/entities/cansel_order.dart';
+import 'package:shop_app/features/Setting/domain/entities/ger_order.dart';
+import 'package:shop_app/features/Setting/domain/entities/logout.dart';
+import 'package:shop_app/features/Setting/domain/entities/notifications.dart';
+import 'package:shop_app/features/Setting/domain/entities/profile.dart';
+import 'package:shop_app/features/Setting/domain/usecases/add_complaint_use_case.dart';
+import 'package:shop_app/features/Setting/domain/usecases/cansel_order_use_case.dart';
+import 'package:shop_app/features/Setting/domain/usecases/notification_use_case.dart';
 
 class SettingRepository extends SettingBaseRepository
 {

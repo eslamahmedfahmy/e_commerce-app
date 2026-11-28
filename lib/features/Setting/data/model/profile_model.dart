@@ -1,4 +1,4 @@
-import 'package:shop_app/features/Setting/domain/entites/profile.dart';
+import 'package:shop_app/features/Setting/domain/entities/profile.dart';
 
 class ProfileModel extends ProfileData {
   const ProfileModel({
