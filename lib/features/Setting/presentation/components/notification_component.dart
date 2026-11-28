@@ -12,6 +12,17 @@ class NotificationComponent extends StatelessWidget {
       builder: (context, state)
       {
         var cubit = SettingCubit.get(context);
+        if (state is GetNotificationsLoadingState) {
+          return const Center(child: CircularProgressIndicator());
+        }
+        if (cubit.notifications.isEmpty) {
+          return Center(
+            child: Text(
+              state is GetNotificationsErrorState ? state.error : 'No notifications yet',
+              style: Theme.of(context).textTheme.titleSmall,
+            ),
+          );
+        }
         return ListView.separated(
           physics: BouncingScrollPhysics(),
           itemCount: cubit.notifications.length,

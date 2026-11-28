@@ -88,3 +88,18 @@ class AddComplaintErrorState extends SettingState
   AddComplaintErrorState(this.error);
 }
 
+
+
+class UpdateProfileLoadingState extends SettingState {}
+class UpdateProfileSuccessState extends SettingState
+{
+  final ProfileData profileData;
+
+  UpdateProfileSuccessState(this.profileData);
+}
+class UpdateProfileErrorState extends SettingState
+{
+  final String error;
+
+  UpdateProfileErrorState(this.error);
+}

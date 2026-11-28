@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:shop_app/core/utils/common/app_color.dart';
 import 'package:shop_app/core/utils/common/app_string.dart';
 import 'package:shop_app/core/utils/common/constant.dart';
+import 'package:shop_app/features/Setting/presentation/screens/notification_screen.dart';
 import 'package:shop_app/features/home_data/presentation/screens/search_screen.dart';
 
 class SearchComponent extends StatelessWidget {
@@ -52,15 +53,18 @@ class SearchComponent extends StatelessWidget {
           ),
         ),
         Spacer(),
-        Container(
-          width: 44.h,
-          height: 42.h,
-          decoration: BoxDecoration(
-            color: AppColors.myWhite,
-            borderRadius: BorderRadius.circular(16.r),
-          ),
-          child: Icon(
-            Icons.notifications,
+        InkWell(
+          onTap: () => navigateTo(context, const NotificationScreens()),
+          child: Container(
+            width: 44.h,
+            height: 42.h,
+            decoration: BoxDecoration(
+              color: AppColors.myWhite,
+              borderRadius: BorderRadius.circular(16.r),
+            ),
+            child: Icon(
+              Icons.notifications,
+            ),
           ),
         ),
       ],

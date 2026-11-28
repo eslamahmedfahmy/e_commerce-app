@@ -1,3 +1,4 @@
+import 'package:shop_app/features/Setting/domain/usecases/update_profile_use_case.dart';
 
 import 'package:get_it/get_it.dart';
 import 'package:shop_app/features/Setting/data/datasource/setting_data_source.dart';
@@ -58,7 +59,7 @@ class ServicesLocator
     sl.registerFactory(() => RegisterCubit(sl()));
     sl.registerFactory(() => LoginCubit(sl()));
     sl.registerFactory(() => HomeCubit(sl(),sl(), sl(),sl(),sl(),sl(),sl(),sl()));
-    sl.registerFactory(() => SettingCubit(sl(),sl(),sl(),sl(),sl(),sl()));
+    sl.registerFactory(() => SettingCubit(sl(),sl(),sl(),sl(),sl(),sl(),sl()));
     sl.registerFactory(() => FavoriteCubit(sl(),sl()));
     sl.registerFactory(() => GoogleMapsCubit(sl(),sl()));
 
@@ -71,6 +72,7 @@ class ServicesLocator
     sl.registerLazySingleton(() => AddOrRemoveCartUseCase(sl()));
     sl.registerLazySingleton(() => BannerUseCase(sl()));
     sl.registerLazySingleton(() => ProfileUseCase(sl()));
+    sl.registerLazySingleton(() => UpdateProfileUseCase(sl()));
     sl.registerLazySingleton(() => NotificationUseCase(sl()));
     sl.registerLazySingleton(() => GetCartUseCase(sl()));
     sl.registerLazySingleton(() => GetFavoriteUseCase(sl()));

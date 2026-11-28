@@ -1,12 +1,39 @@
 # shop_app (e_commerce-app)
 
-A Flutter shopping app: sign up and login, home with banners, categories and products, product details, search, favorites, cart, orders, complaints, notifications, profile, and a map screen to pick a delivery place. It uses the public student demo API at `https://student.valuxapps.com/api/`.
+A Flutter shopping app: sign up and login, home with banners, categories and products, product details, search, favorites, cart, orders, complaints, notifications, profile, and a map screen to pick a delivery place.
 
-| Login | Login validation | Sign up |
-|-------|------------------|---------|
-| ![Login](docs/screenshots/login.png) | ![Validation](docs/screenshots/login_validation.png) | ![Sign up](docs/screenshots/signup.png) |
+## Backend
 
-Screenshots are from the web build. Screens behind login (home, cart, favorites) were not captured.
+The app talks to the hosted [shop-api](https://github.com/eslamahmedfahmy/shop-api) (live at `https://shop-api-rtk0.onrender.com/api/`). It replaces the old student demo API, which no longer resolves.
+
+- The base URL is the default. Override it with `--dart-define=API_BASE_URL=https://your-host/api/` (keep the trailing slash).
+- The server runs on a free Render tier. After idle time the first request can take 30 to 60 seconds. Wait and retry.
+
+## Screenshots
+
+Taken from the web build against the live backend.
+
+| Home | Category | Details |
+|---|---|---|
+| <img src="docs/screenshots/home.png" width="240"> | <img src="docs/screenshots/category.png" width="240"> | <img src="docs/screenshots/details.png" width="240"> |
+
+| Search | Favorites | Cart |
+|---|---|---|
+| <img src="docs/screenshots/search.png" width="240"> | <img src="docs/screenshots/favorites.png" width="240"> | <img src="docs/screenshots/cart.png" width="240"> |
+
+| Orders | Settings | Edit profile |
+|---|---|---|
+| <img src="docs/screenshots/orders.png" width="240"> | <img src="docs/screenshots/settings.png" width="240"> | <img src="docs/screenshots/edit_profile.png" width="240"> |
+
+| Notifications | Complaint sent | Login |
+|---|---|---|
+| <img src="docs/screenshots/notifications.png" width="240"> | <img src="docs/screenshots/complaint_sent.png" width="240"> | <img src="docs/screenshots/login.png" width="240"> |
+
+## Tested on the live backend (web build)
+
+Pass: register, login, logout and login again, home with images, favorites, add to cart and cart total, product details, search, category list, orders list, cancel order, send complaint, settings page, notifications screen (empty state), edit profile (saved on the server, checked with a fresh login).
+
+Not tested: Android and iOS builds, the map screen and checkout place picker (needs a Google Maps key, so test orders were created through the API), a notification list with real items (the server had none), error paths of edit profile (duplicate or invalid email).
 
 ## Requirements
 
@@ -42,3 +69,13 @@ Enable the Places API and Maps SDKs for the key in Google Cloud, and restrict th
 - One shared `Dio` client (`lib/core/network/dio_client.dart`) with 20 s timeouts. It adds the auth token to every request except sign in and sign up.
 - The auth token is stored with `flutter_secure_storage`. A token saved by an older version in SharedPreferences is moved on first start.
 - Run the tests with `flutter test`.
+
+## Modules
+
+- `lib/core/network`: shared Dio client, base URL from `API_BASE_URL`.
+- `lib/core/services`: secure token storage.
+- `lib/features/authentication`: register, login, logout.
+- `lib/features/home_data`: products, categories, banners, search, details, orders, complaints.
+- `lib/features/Setting`: profile, edit profile (`PUT update-profile`), notifications (opened from the home bell), orders, complaints.
+- `lib/features/favorite`, `cart`, `google_map`.
+- Complaints send the signed-in user's own name, phone and email.
