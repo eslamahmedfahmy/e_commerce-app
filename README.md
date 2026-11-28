@@ -13,21 +13,21 @@ The app talks to the hosted [shop-api](https://github.com/eslamahmedfahmy/shop-a
 
 Taken from the web build against the live backend.
 
-| Login | Sign up | Home |
-|-------|---------|------|
-| ![Login](docs/screenshots/login.png) | ![Sign up](docs/screenshots/signup.png) | ![Home](docs/screenshots/home.png) |
+| Home | Category | Details |
+|---|---|---|
+| <img src="docs/screenshots/home.png" width="240"> | <img src="docs/screenshots/category.png" width="240"> | <img src="docs/screenshots/details.png" width="240"> |
 
-| Details | Search | Cart |
-|---------|--------|------|
-| ![Details](docs/screenshots/details.png) | ![Search](docs/screenshots/search.png) | ![Cart](docs/screenshots/cart.png) |
+| Search | Favorites | Cart |
+|---|---|---|
+| <img src="docs/screenshots/search.png" width="240"> | <img src="docs/screenshots/favorites.png" width="240"> | <img src="docs/screenshots/cart.png" width="240"> |
 
-| Favorites | Orders | Complaint sent |
-|-----------|--------|----------------|
-| ![Favorites](docs/screenshots/favorites.png) | ![Orders](docs/screenshots/orders.png) | ![Complaint](docs/screenshots/complaint_sent.png) |
+| Orders | Settings | Edit profile |
+|---|---|---|
+| <img src="docs/screenshots/orders.png" width="240"> | <img src="docs/screenshots/settings.png" width="240"> | <img src="docs/screenshots/edit_profile.png" width="240"> |
 
-| Notifications | Edit profile | Profile updated |
-|---------------|--------------|-----------------|
-| ![Notifications](docs/screenshots/notifications.png) | ![Edit profile](docs/screenshots/edit_profile.png) | ![Profile updated](docs/screenshots/profile_updated.png) |
+| Notifications | Complaint sent | Login |
+|---|---|---|
+| <img src="docs/screenshots/notifications.png" width="240"> | <img src="docs/screenshots/complaint_sent.png" width="240"> | <img src="docs/screenshots/login.png" width="240"> |
 
 ## Tested on the live backend (web build)
 
