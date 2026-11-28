@@ -53,7 +53,6 @@ class CategoriesDetailsComponent extends StatelessWidget {
               IconButton(
                 onPressed: ()
                 {
-                  print(' I came ********************');
                   cubit.addItemToFavorite(id: cubit.categoriesDetails[index].id);
                 },
                 icon: cubit.favorite[cubit.categoriesDetails[index].id] ?? true ? Icon(
@@ -70,7 +69,6 @@ class CategoriesDetailsComponent extends StatelessWidget {
               IconButton(
                 onPressed: ()
                 {
-                  print(' I came After To Add To Cart ********************');
                   cubit.addItemToCart(id: cubit.categoriesDetails[index].id);
                 },
                 icon: cubit.cart[cubit.categoriesDetails[index].id] ?? true ? Icon(

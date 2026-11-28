@@ -54,9 +54,7 @@ class RegisterCubit extends Cubit<RegisterState>
       emit(ShopRegisterErrorState(l.message));
     },
             (r) {
-          print('mohamed Thanks god');
           registerCubit = r;
-          print(registerCubit);
           PreferenceUtils.setString(SharedKeys.token, r.data!.token);
           token = r.data!.token;
           emit(ShopRegisterSuccessState(r));

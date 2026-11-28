@@ -28,8 +28,6 @@ class HomeRepository extends HomeBaseRepository
     try
     {
       final result = await homeRemoteDataSource.getCategoriesData();
-      print('******* result categories');
-      print(result);
       return Right(result);
     }on ServerException catch (failure)
     {
@@ -44,13 +42,9 @@ class HomeRepository extends HomeBaseRepository
     try
     {
       final result = await  homeRemoteDataSource.getBannerData();
-      print(result);
-      print('******* result Banner');
-      print(result[0].id);
       return Right(result);
     }on ServerException catch (failure)
     {
-      print('errrrrrrrrrrrrrrrrr');
       return Left(ServerFailure(failure.errorMessageModel.message));
     }
   }
@@ -62,8 +56,6 @@ class HomeRepository extends HomeBaseRepository
     try
     {
       final result = await homeRemoteDataSource.getProductData();
-      print('******* result Product');
-      print(result);
       return Right(result);
     }on ServerException catch (failure)
     {
@@ -78,9 +70,6 @@ class HomeRepository extends HomeBaseRepository
     try
     {
       final result = await homeRemoteDataSource.addFavoriteItem(parameters);
-      print(result);
-      print(result.id);
-      print('******* result add Favorite ///////8555554545////8/855/');
       return Right(result);
     }on ServerException catch (failure)
     {
@@ -95,9 +84,6 @@ class HomeRepository extends HomeBaseRepository
     try
     {
       final result = await homeRemoteDataSource.addCartItem(parameters);
-      print(result.id);
-      print('******* result add Cart ///////8555554545////8/855/');
-      print(result);
       return Right(result);
     }on ServerException catch (failure)
     {
@@ -112,9 +98,6 @@ class HomeRepository extends HomeBaseRepository
     try
     {
       final result = await homeRemoteDataSource.searchAboutItem(parameters);
-      print(result[0].id);
-      print('******* result add Cart ///////8555554545////8/855/');
-      print(result);
       return Right(result);
     }on ServerException catch (failure)
     {
@@ -129,9 +112,6 @@ class HomeRepository extends HomeBaseRepository
     try
     {
       final result = await homeRemoteDataSource.getProductDetails(parameters);
-      print(result.description);
-      print('******* result ProductDetails ///////8555554545////8/855/');
-      print(result);
       return Right(result);
     }on ServerException catch (failure)
     {
@@ -146,9 +126,6 @@ class HomeRepository extends HomeBaseRepository
     try
     {
       final result = await homeRemoteDataSource.getCategoriesDetails(parameters);
-      print(result[0].name);
-      print('******* result ProductDetails ///////8555554545////8/855/');
-      print(result);
       return Right(result);
     }on ServerException catch (failure)
     {

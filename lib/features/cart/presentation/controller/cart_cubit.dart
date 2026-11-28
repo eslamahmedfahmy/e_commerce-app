@@ -55,10 +55,7 @@ class CartCubit extends Cubit<CartState> {
     result.fold((l) {
       emit(GetCartErrorState(l.message));
     }, (r) {
-      print('aaaaaa5555a55aa55aa885656574488848448488455aa5a');
-      print(r);
       cart = r;
-      print(r.subTotal);
       emit(GetCartSuccessState(r));
     });
   }
@@ -71,9 +68,6 @@ class CartCubit extends Cubit<CartState> {
     result.fold((l) {
       emit(AddOrderErrorState(l.message));
     }, (r) {
-      print('aaaaaa5555a55aa55aa885656574488848448488455aa5a');
-      print(r);
-      print(r.points);
       emit(AddOrderSuccessState(r));
     });
   }
@@ -89,12 +83,8 @@ class CartCubit extends Cubit<CartState> {
     await addOrRemoveCartUseCase(AddOrRemoveCartParameters(id: id));
     result.fold((l) {
       emit(RemoveItemErrorState(l.message));
-      print('Error //////////////////////848448488455aa5a');
 
-      print(l);
     }, (r) {
-      print('aaaaaa5555a55aa55aa885656574488848448488455aa5a');
-      print(r);
       getCartData();
       emit(RemoveItemSuccessState());
     });
@@ -111,14 +101,10 @@ class CartCubit extends Cubit<CartState> {
 
     result.fold((l)
     {
-      print(l.message);
       emit(UpdateCartErrorState(l.message));
     }, (r)
     {
-      print(r);
       updateCart = r;
-      print('update cart Successfully');
-      print(updateCart.quantity);
       getCartData();
       emit(UpdateCartSuccessState(r));
     });

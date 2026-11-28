@@ -26,12 +26,9 @@ class SettingRepository extends SettingBaseRepository
 
     try
     {
-      print(result);
-      print(result.name);
       return Right(result);
     }on ServerException catch(failure)
     {
-      print('errrrrrrorrrrrrrrrrr');
       return Left(ServerFailure(failure.errorMessageModel.message));
     }
 
@@ -42,13 +39,9 @@ class SettingRepository extends SettingBaseRepository
   Future<Either<Failure, List<Notifications>>> getNotificationData(NotificationDataParameters parameters) async
   {
     final result = await settingBaseRemoteDataSource.getNotificationData(parameters);
-    print(result);
-    print(result[2].message);
 
     try
     {
-      print('******* result Product');
-      print(result);
       return Right(result);
     }on ServerException catch(failure)
     {
@@ -64,7 +57,6 @@ class SettingRepository extends SettingBaseRepository
 
     try
     {
-      print('get order i came');
       return Right(result);
     }on ServerException catch(failure)
     {
@@ -80,8 +72,6 @@ class SettingRepository extends SettingBaseRepository
 
     try
     {
-      print('logout i came');
-      print(result.token);
       return Right(result);
     }on ServerException catch(failure)
     {
@@ -96,8 +86,6 @@ class SettingRepository extends SettingBaseRepository
 
     try
     {
-      print('cansel Order i came');
-      print(result.cost);
       return Right(result);
     }on ServerException catch(failure)
     {
@@ -112,8 +100,6 @@ class SettingRepository extends SettingBaseRepository
 
     try
     {
-      print('add complaint i came');
-      print(result.message);
       return Right(result);
     }on ServerException catch(failure)
     {

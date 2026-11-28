@@ -39,15 +39,9 @@ class SettingCubit extends Cubit<SettingState> {
     final result = await profileUseCase(const NoParameters());
 
     result.fold((l) {
-      print(l.message);
       emit(GetProfileErrorState(l.message));
     }, (r) {
-      print('profile cubit 11111111112341253551155');
-      print(r);
-      print(r.name);
       getProfile = r;
-      print('9669696969696669');
-      print(getProfile.name);
       emit(GetProfileSuccessState(r));
     });
   }
@@ -62,12 +56,9 @@ class SettingCubit extends Cubit<SettingState> {
     final result = await notificationUseCase(NotificationDataParameters(token));
 
     result.fold((l) {
-      print('eroooororororororo');
       emit(GetNotificationsErrorState(l.message));
     }, (r) {
-      print(r[1].message);
       notifications = r;
-      print(notifications[4].message);
       emit(GetNotificationsSuccessState(r));
     });
   }
@@ -82,7 +73,6 @@ class SettingCubit extends Cubit<SettingState> {
     result.fold((l) {
       emit(GetOrderErrorState(l.message));
     }, (r) {
-      print('Get order Cubit i came');
       orders = r;
       emit(GetOrderSuccessState(r));
     });
@@ -97,8 +87,6 @@ class SettingCubit extends Cubit<SettingState> {
     result.fold((l) {
       emit(LogOutErrorState(l.message));
     }, (r) {
-      print('LogOut Cubit i came');
-      print(r.token);
       emit(LogOutSuccessState(r));
     });
   }
@@ -115,8 +103,6 @@ class SettingCubit extends Cubit<SettingState> {
     result.fold((l) {
       emit(CanselOrderErrorState(l.message));
     }, (r) {
-      print('Cansel Order Cubit i came');
-      print(r.cost);
       getOrders();
       emit(CanselOrderSuccessState(r));
     });
@@ -134,8 +120,6 @@ class SettingCubit extends Cubit<SettingState> {
     result.fold((l) {
       emit(AddComplaintErrorState(l.message));
     }, (r) {
-      print('Add Complaint Cubit i came');
-      print(r.message);
       emit(AddComplaintSuccessState(r));
     });
   }

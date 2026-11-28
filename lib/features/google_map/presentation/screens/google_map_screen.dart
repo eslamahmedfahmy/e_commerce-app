@@ -113,11 +113,7 @@ class _GoogleMapScreenState extends State<GoogleMapScreen> {
           width: isPortrait ? 420.w : 500.w,
           debounceDelay: Duration(milliseconds: 500),
           onQueryChanged: (query) {
-            print(
-                '*****************************************************////////////////////***************');
             getPlacesSuggestions(query, context);
-            print(
-                '+++++++++++++++++++++++++++++++++++++++++++++++++////////////////////***************');
           },
           onFocusChanged: (_) {},
           transition: CircularFloatingSearchBarTransition(),
@@ -152,24 +148,16 @@ class _GoogleMapScreenState extends State<GoogleMapScreen> {
   Widget buildSuggestionsBloc() {
     return BlocBuilder<GoogleMapsCubit, GoogleMapsState>(
         builder: (context, state) {
-          print(
-              '///////////////////////////////////////////////////////////////////////////');
           if (state is SearchGoogleMapsSuccessState) {
             places = (state).searchMaps;
             if (places.length != 0) {
-              print(
-                  '//////////////////sucesssssssssssssss************************************////////');
 
               return buildPlacesList();
             } else {
-              print(
-                  '//////////////////Errrrrrrrrrrrror          *******************////////');
 
               return Container();
             }
           } else {
-            print(
-                '//////////////////Errorrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr////////');
             return Container();
           }
         });
@@ -202,14 +190,10 @@ class _GoogleMapScreenState extends State<GoogleMapScreen> {
   void getPlacesSuggestions(String query, context) {
     final sessionToken = Uuid().v4();
 
-    print(
-        '--------------------------------- getPlacesSuggestions---------------------------------');
 
     BlocProvider.of<GoogleMapsCubit>(context)
         .searchInGoogleMaps(place: query, sessionToken: sessionToken);
 
-    print(
-        '--------------------------------- getPlacesSuggestions---------------------------------');
   }
 
   //ToDo: these variables for getPlaceLocation
@@ -265,7 +249,6 @@ class _GoogleMapScreenState extends State<GoogleMapScreen> {
       markerId: MarkerId('1'),
       onTap: ()
       {
-        print('1234656989879878845465464565456445');
         navigateTo(context, CartScreen(placeDes: searchMapsPlaceSuggestion.description , openDialog: true,));
         // Navigator.of(context).toDiagnosticsNode();
       },

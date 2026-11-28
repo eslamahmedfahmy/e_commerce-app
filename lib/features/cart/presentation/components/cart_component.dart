@@ -10,7 +10,6 @@ class CartComponent extends StatelessWidget {
     return BlocConsumer<CartCubit, CartState>(
       listener: (context, state) {
         if (state is QuantityPlusState) {
-          print(state.quantity);
         }
       },
       builder: (context, state) {
@@ -163,8 +162,6 @@ class CartComponent extends StatelessWidget {
                       onTap: () {
                         cubit.removeItemFromCart(
                             id: cubit.cart.cartItems[index].productItem!.id);
-                        print(cubit.cart.cartItems[index].id);
-                        print('i deleted successfully in cart');
                       },
                       child: Icon(Icons.delete)),
                 ],

@@ -53,7 +53,6 @@ class ResultComponent extends StatelessWidget {
               IconButton(
                 onPressed: ()
                 {
-                  print(' I came ********************');
                   cubit.addItemToFavorite(id: cubit.search[index].id);
                 },
                 icon: cubit.favorite[cubit.search[index].id] ?? true ? Icon(
@@ -70,7 +69,6 @@ class ResultComponent extends StatelessWidget {
               IconButton(
                 onPressed: ()
                 {
-                  print(' I came After To Add To Cart ********************');
                   cubit.addItemToCart(id: cubit.search[index].id);
                 },
                 icon: cubit.cart[cubit.search[index].id] ?? true ? Icon(

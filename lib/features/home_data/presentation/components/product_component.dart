@@ -50,7 +50,6 @@ class ProductComponent extends StatelessWidget {
             children: [
               IconButton(
                 onPressed: () {
-                  print(' I came ********************');
                   cubit.addItemToFavorite(id: cubit.productCubit[index].id);
                 },
                 icon: cubit.favorite[cubit.productCubit[index].id] ?? true
@@ -68,7 +67,6 @@ class ProductComponent extends StatelessWidget {
               const Spacer(),
               IconButton(
                 onPressed: () {
-                  print(' I came After To Add To Cart ********************');
                   cubit.addItemToCart(id: cubit.productCubit[index].id);
                 },
                 icon: cubit.cart[cubit.productCubit[index].id] ?? true

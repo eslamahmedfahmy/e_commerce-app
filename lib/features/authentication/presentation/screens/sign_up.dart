@@ -211,7 +211,6 @@ class SignUpScreen extends StatelessWidget
                                 name: nameController.text,
                                 phone: phoneController.text,
                               );
-                              print('aaaaaaaaaaaaaaaa');
                             }
                           },
                           background: Colors.white,

@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:shop_app/features/Setting/domain/entites/notifications.dart';
 
 class NotificationModel extends Notifications {

@@ -52,7 +52,8 @@ class ApiConstant
 
   static  String placeDetailsInGoogleMaps = 'https://maps.googleapis.com/maps/api/place/details/json';
 
-  static const String apiKeyGoogleMaps = 'jjdfasfdfjdjndjdfasjdfjdfjfsdkjl';
+  // Pass at build/run time: --dart-define=GOOGLE_MAPS_API_KEY=<your key>
+  static const String apiKeyGoogleMaps = String.fromEnvironment('GOOGLE_MAPS_API_KEY');
 
 
 

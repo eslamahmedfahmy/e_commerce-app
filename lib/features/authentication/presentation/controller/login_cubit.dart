@@ -48,9 +48,7 @@ class LoginCubit extends Cubit<LoginState> {
       emit(LoginErrorState(l.message));
     },
             (r) {
-          print('mohamed Thanks god');
           loginCubit = r;
-          print(loginCubit);
           PreferenceUtils.setString(SharedKeys.token, r.data!.token);
           token = r.data!.token;
           emit(LoginSuccessState(r));

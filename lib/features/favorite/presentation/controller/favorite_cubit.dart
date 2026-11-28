@@ -25,8 +25,6 @@ class FavoriteCubit extends Cubit<FavoriteState>
     result.fold((l) {
       emit(GetFavoriteErrorState(l.message));
     }, (r) {
-      print('aaaaaa5555a55aa55aa885656574488848448488455aa5a');
-      print(r);
       favorite = r;
       emit(GetFavoriteSuccessState(r));
     });
@@ -45,10 +43,7 @@ class FavoriteCubit extends Cubit<FavoriteState>
     result.fold((l) {
       emit(RemoveFavoriteErrorState(l.message));
     }, (r) {
-      print('aaaaaa5555a55aa55aa55aa5a');
-      print(r);
       getFavorite();
-      print(r.price);
       emit(RemoveFavoriteSuccessState());
     });
   }

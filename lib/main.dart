@@ -18,7 +18,6 @@ void main() async {
   Widget widget;
   token = PreferenceUtils.getString(SharedKeys.token);
 
-  print(token);
   (token == '') ? widget = LoginScreen() : widget = const BottomNavScreen(currentIndex: null,);
 
   runApp(MyApp(

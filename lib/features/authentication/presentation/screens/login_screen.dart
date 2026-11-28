@@ -156,7 +156,6 @@ class LoginScreen extends StatelessWidget {
                                 email: emailController.text,
                                 password: passwordController.text,
                               );
-                              print('aaaaaaaaaaaaaaaa');
                             }
 
                           },

@@ -83,8 +83,6 @@ class FavoriteComponent extends StatelessWidget {
                     onTap: () {
                       cubit.removeItemFromFavorite(
                           id: cubit.favorite[index].productItemFavorite!.id);
-                      print(
-                          'i deleted successfully /////// ///// ////////////');
                     },
                     child: Icon(Icons.favorite)),
               ),

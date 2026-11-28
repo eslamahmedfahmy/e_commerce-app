@@ -14,7 +14,6 @@ class GoogleMapsRepository extends GoogleMapsBaseRepository
   Future<List<SearchMaps>> searchInGoogleMaps(SearchMapsParameters parameters) async
   {
 
-    print('******* result Search in google maps ****************');
     final result = await googleMapBaseRemoteDataSource.searchInGoogleMaps(parameters);
     return result;
 
@@ -23,7 +22,6 @@ class GoogleMapsRepository extends GoogleMapsBaseRepository
   @override
   Future<PlaceDetailsGoogleMaps> getPlaceDetailsInGoogleMaps(PlaceDetailsParameters parameters) async
   {
-    print('******* result place details in google maps ****************');
     final result = await googleMapBaseRemoteDataSource.getPlaceDetailsInGoogleMaps(parameters);
     return result;
   }

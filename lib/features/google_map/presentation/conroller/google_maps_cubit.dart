@@ -25,12 +25,9 @@ class GoogleMapsCubit extends Cubit<GoogleMapsState>
     emit(SearchGoogleMapsLoadingState());
     final result = await searchMapsUseCase(SearchMapsParameters(place: place, sessionToken: sessionToken)).then((value)
     {
-      print(value);
-      print("SearchGoogleMaps cubit Success *************   ***********");
       emit(SearchGoogleMapsSuccessState(value));
     }).catchError((error)
     {
-      print("SearchGoogleMaps cubit Error * ************   ***********");
       emit(SearchGoogleMapsErrorState(error.toString()));
     });
 
@@ -47,12 +44,9 @@ class GoogleMapsCubit extends Cubit<GoogleMapsState>
     emit(PlaceDetailsGoogleMapsLoadingState());
     final result = await placeDetailsUseCase(PlaceDetailsParameters(placeId: placeId, sessionToken: sessionToken)).then((value)
     {
-      print(value);
-      print("PlaceDetailsGoogleMaps cubit Success *************   ***********");
       emit(PlaceDetailsGoogleMapsSuccessState(value));
     }).catchError((error)
     {
-      print("PlaceDetailsGoogleMaps cubit Error * ************   ***********");
       emit(PlaceDetailsGoogleMapsErrorState(error));
     });;
   }

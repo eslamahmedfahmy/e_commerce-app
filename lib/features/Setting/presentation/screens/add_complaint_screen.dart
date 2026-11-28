@@ -113,7 +113,6 @@ class AddComplaintScreen extends StatelessWidget {
                         if (formState.currentState!.validate())
                         {
                           SettingCubit.get(context).addComplaint(message: complaintController.text);
-                          print('aaaaaaaaaaaaaaaa');
                         }
                       },
                       background: Colors.white,

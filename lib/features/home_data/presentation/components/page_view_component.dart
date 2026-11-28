@@ -23,7 +23,6 @@ class PageViewComponent extends StatelessWidget {
               child: PageView.builder(
                 physics: BouncingScrollPhysics(),
                 onPageChanged: (int index) {
-                  print(index);
                 },
                 controller: boardController,
                 itemBuilder: (context, index) => Image(

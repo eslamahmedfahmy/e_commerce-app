@@ -49,7 +49,6 @@ class SearchScreen extends StatelessWidget {
                                   HomeCubit.get(context).searchAboutItem(
                                       text: searchController.text);
                                 }
-                                print('aaaaaaaaaaaaaaaaaaaaaaaaa');
                               },
                               prefix: Icons.search,
                               borderRadius: BorderRadius.circular(24.r),

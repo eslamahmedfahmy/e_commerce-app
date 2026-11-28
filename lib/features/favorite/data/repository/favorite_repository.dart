@@ -18,11 +18,9 @@ class FavoriteRepository extends FavoriteBaseRepository
 
     try
     {
-      print(result);
       return Right(result);
     }on ServerException catch(failure)
     {
-      print('errrrrrrorrrrrrrrrrr');
       return Left(ServerFailure(failure.errorMessageModel.message));
     }
 
