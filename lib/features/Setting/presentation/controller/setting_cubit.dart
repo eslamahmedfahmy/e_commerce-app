@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shop_app/core/base_use_case/base_use_case.dart';
 import 'package:shop_app/features/Setting/domain/entities/add_complaint.dart';
@@ -30,7 +30,7 @@ class SettingCubit extends Cubit<SettingState> {
       this.updateProfileUseCase,
       ) : super(SettingInitial());
 
-  static SettingCubit get(context) => BlocProvider.of(context);
+  static SettingCubit get(BuildContext context) => BlocProvider.of(context);
 
   ProfileUseCase profileUseCase;
   ProfileData getProfile = const ProfileData(

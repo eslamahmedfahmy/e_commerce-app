@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shop_app/core/services/services_locator.dart';
 import 'package:shop_app/core/utils/common/constant.dart';
@@ -6,7 +6,7 @@ import 'package:shop_app/features/Setting/presentation/components/notification_c
 import 'package:shop_app/features/Setting/presentation/controller/setting_cubit.dart';
 
 class NotificationScreens extends StatelessWidget {
-  const NotificationScreens({Key? key}) : super(key: key);
+  const NotificationScreens({super.key});
 
   @override
   Widget build(BuildContext context) {

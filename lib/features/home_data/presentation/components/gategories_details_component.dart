@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
@@ -7,7 +7,7 @@ import 'package:shop_app/features/home_data/presentation/controller/home_cubit.d
 import 'package:shop_app/features/home_data/presentation/screens/product_details_screen.dart';
 
 class CategoriesDetailsComponent extends StatelessWidget {
-  const CategoriesDetailsComponent({Key? key}) : super(key: key);
+  const CategoriesDetailsComponent({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -104,7 +104,7 @@ class CategoriesDetailsComponent extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Container(
+                SizedBox(
                   child: Text(
                     cubit.categoriesDetails[index].name,
                     maxLines: 2,

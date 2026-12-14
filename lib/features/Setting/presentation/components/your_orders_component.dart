@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:shop_app/core/utils/common/app_color.dart';
@@ -7,7 +7,7 @@ import 'package:shop_app/features/Setting/presentation/components/empty_orders.d
 import 'package:shop_app/features/Setting/presentation/controller/setting_cubit.dart';
 
 class YourOrdersComponent extends StatelessWidget {
-  const YourOrdersComponent({Key? key}) : super(key: key);
+  const YourOrdersComponent({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -59,7 +59,7 @@ class YourOrdersComponent extends StatelessWidget {
           children: [
             Row(
               children: [
-                Container(
+                SizedBox(
                   width: 63.w,
                   child: Text(
                     AppString.date,
@@ -120,7 +120,7 @@ class YourOrdersComponent extends StatelessWidget {
             ),
             Row(
               children: [
-                Container(
+                SizedBox(
                   width: 63.w,
                   child: Text(
                     AppString.total,

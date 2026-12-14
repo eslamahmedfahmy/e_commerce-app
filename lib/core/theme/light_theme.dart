@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:shop_app/core/utils/common/app_color.dart';
 
@@ -93,8 +93,8 @@ ThemeData lightTheme = ThemeData(
   textButtonTheme: TextButtonThemeData(
     style: ButtonStyle(
         foregroundColor:
-        MaterialStateProperty.all<Color>(AppColors.textBodyMediumColor),
-        textStyle: MaterialStateProperty.all<TextStyle>(TextStyle(
+        WidgetStateProperty.all<Color>(AppColors.textBodyMediumColor),
+        textStyle: WidgetStateProperty.all<TextStyle>(TextStyle(
           fontSize: 14,
           color: AppColors.textBodyMediumColor,
           fontWeight: FontWeight.bold,

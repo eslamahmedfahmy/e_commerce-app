@@ -1,11 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shop_app/features/Setting/presentation/controller/setting_cubit.dart';
 
 class EditProfileScreen extends StatefulWidget {
   final SettingCubit cubit;
 
-  const EditProfileScreen({Key? key, required this.cubit}) : super(key: key);
+  const EditProfileScreen({super.key, required this.cubit});
 
   @override
   State<EditProfileScreen> createState() => _EditProfileScreenState();

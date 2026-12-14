@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:shop_app/core/utils/common/app_color.dart';
@@ -6,7 +6,7 @@ import 'package:shop_app/features/Setting/presentation/controller/setting_cubit.
 import 'package:shop_app/features/Setting/presentation/screens/edit_profile_screen.dart';
 
 class GetProfileComponent extends StatelessWidget {
-  const GetProfileComponent({Key? key}) : super(key: key);
+  const GetProfileComponent({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -44,7 +44,7 @@ class GetProfileComponent extends StatelessWidget {
                 SizedBox(
                   height: 8.h,
                 ),
-                Container(
+                SizedBox(
                   width: 220.w,
                   child: Text(
                     cubit.getProfile.email,

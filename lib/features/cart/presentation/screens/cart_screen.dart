@@ -1,7 +1,7 @@
 
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:shop_app/core/services/services_locator.dart';
@@ -19,8 +19,7 @@ class CartScreen extends StatefulWidget {
   final String? placeDes;
   late bool openDialog = false;
 
-  CartScreen({Key? key, this.placeDes, required this.openDialog})
-      : super(key: key);
+  CartScreen({super.key, this.placeDes, required this.openDialog});
 
   @override
   State<CartScreen> createState() => _CartScreenState();
@@ -147,7 +146,7 @@ class _CartScreenState extends State<CartScreen> {
                           children: [
                             Radio(
                                 value: 1,
-                                fillColor: MaterialStateColor.resolveWith(
+                                fillColor: WidgetStateColor.resolveWith(
                                         (states) => AppColors.textBodyMediumColor),
                                 groupValue: cubit.val,
                                 onChanged: ((value) {
@@ -167,7 +166,7 @@ class _CartScreenState extends State<CartScreen> {
                             Radio(
                                 value: 2,
                                 groupValue: cubit.val,
-                                fillColor: MaterialStateColor.resolveWith(
+                                fillColor: WidgetStateColor.resolveWith(
                                         (states) => AppColors.textBodyMediumColor),
                                 onChanged: ((value) {
                                   value = int.parse(value.toString());

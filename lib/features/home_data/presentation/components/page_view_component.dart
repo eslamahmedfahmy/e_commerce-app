@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:shop_app/core/utils/common/app_color.dart';
@@ -6,7 +6,7 @@ import 'package:shop_app/features/home_data/presentation/controller/home_cubit.d
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 class PageViewComponent extends StatelessWidget {
-  PageViewComponent({Key? key}) : super(key: key);
+  PageViewComponent({super.key});
 
   PageController boardController = PageController();
 
@@ -59,7 +59,7 @@ class PageViewComponent extends StatelessWidget {
                 [
                   Row(
                     children: [
-                      Container(
+                      SizedBox(
                           width: 230.w,
                           child: Text(
                             cubit.productDetails.name,

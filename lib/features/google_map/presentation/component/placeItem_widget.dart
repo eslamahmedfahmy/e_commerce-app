@@ -1,12 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shop_app/core/utils/common/app_color.dart';
 import 'package:shop_app/features/google_map/domain/entities/search_maps.dart';
 
 class PlaceItemWidget extends StatelessWidget {
   final SearchMaps placeSuggestion;
 
-  const PlaceItemWidget({Key? key, required this.placeSuggestion})
-      : super(key: key);
+  const PlaceItemWidget({super.key, required this.placeSuggestion});
 
   @override
   Widget build(BuildContext context) {

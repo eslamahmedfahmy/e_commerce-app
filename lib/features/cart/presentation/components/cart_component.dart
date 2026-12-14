@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:shop_app/core/utils/common/app_color.dart';
@@ -58,7 +58,7 @@ class CartComponent extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Container(
+              SizedBox(
                 height: 50.h,
                 width: 160.w,
                 child: Text(
@@ -75,7 +75,7 @@ class CartComponent extends StatelessWidget {
               SizedBox(
                 height: 5.h,
               ),
-              Container(
+              SizedBox(
                 width: 80.w,
                 child: Text(
                   '${cubit.cart.cartItems[index].productItem!.price.toInt()} LE ',

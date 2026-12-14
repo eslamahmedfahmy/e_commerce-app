@@ -1,7 +1,7 @@
 import 'package:shop_app/core/utils/common/token_storage.dart';
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shop_app/core/utils/common/constant.dart';
 import 'package:shop_app/features/authentication/domain/entities/auth.dart';
@@ -14,7 +14,7 @@ part 'login_state.dart';
 class LoginCubit extends Cubit<LoginState> {
   LoginCubit(this.signInUseCase) : super(LoginInitial());
 
-  static LoginCubit get(context) => BlocProvider.of(context);
+  static LoginCubit get(BuildContext context) => BlocProvider.of(context);
 
 
   IconData suffix = Icons.visibility;

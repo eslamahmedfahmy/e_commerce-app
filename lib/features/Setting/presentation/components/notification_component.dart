@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shop_app/core/utils/common/app_color.dart';
 import 'package:shop_app/features/Setting/presentation/controller/setting_cubit.dart';
 
 class NotificationComponent extends StatelessWidget {
-  const NotificationComponent({Key? key}) : super(key: key);
+  const NotificationComponent({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +33,7 @@ class NotificationComponent extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children:
                 [
-                  Container(
+                  SizedBox(
                     width: MediaQuery.of(context).size.width*.9,
                     height: 50,
                     child: Text(
@@ -44,7 +44,7 @@ class NotificationComponent extends StatelessWidget {
                     ),
                   ),
                   SizedBox(height: 10,),
-                  Container(
+                  SizedBox(
                     width: MediaQuery.of(context).size.width*.9,
                     height: 70,
                     child: Text(

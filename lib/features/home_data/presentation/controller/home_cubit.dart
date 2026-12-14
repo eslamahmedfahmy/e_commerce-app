@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shop_app/core/base_use_case/base_use_case.dart';
 import 'package:shop_app/features/Setting/presentation/screens/setting_screen.dart';
@@ -37,7 +37,7 @@ class HomeCubit extends Cubit<HomeState> {
       this.categoriesDetailsUseCase,
       ) : super(HomeInitial());
 
-  static HomeCubit get(context) => BlocProvider.of(context);
+  static HomeCubit get(BuildContext context) => BlocProvider.of(context);
 
   int currentIndex = 0;
 
