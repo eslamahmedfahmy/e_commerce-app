@@ -11,24 +11,32 @@ The app talks to the hosted [shop-api](https://github.com/eslamahmedfahmy/shop-a
 
 ## Screenshots
 
-From the web build against the live backend, captured in the earlier review
-noted below and not re-captured since.
+The first three are from this branch's own web build: `flutter build web
+--release`, served locally, opened in headless Chrome at 390x844, signed in
+with a test account on the live shop-api backend.
 
-| Home | Category | Details |
+| Login | Register | Home |
 |---|---|---|
-| <img src="docs/screenshots/home.png" width="240"> | <img src="docs/screenshots/category.png" width="240"> | <img src="docs/screenshots/details.png" width="240"> |
+| <img src="docs/screenshots/login.png" width="240"> | <img src="docs/screenshots/register.png" width="240"> | <img src="docs/screenshots/home.png" width="240"> |
 
-| Search | Favorites | Cart |
-|---|---|---|
-| <img src="docs/screenshots/search.png" width="240"> | <img src="docs/screenshots/favorites.png" width="240"> | <img src="docs/screenshots/cart.png" width="240"> |
+The rest were captured in the earlier review noted below and have not been
+re-captured on this branch.
 
-| Orders | Settings | Edit profile |
+| Category | Details | Search |
 |---|---|---|
-| <img src="docs/screenshots/orders.png" width="240"> | <img src="docs/screenshots/settings.png" width="240"> | <img src="docs/screenshots/edit_profile.png" width="240"> |
+| <img src="docs/screenshots/category.png" width="240"> | <img src="docs/screenshots/details.png" width="240"> | <img src="docs/screenshots/search.png" width="240"> |
 
-| Notifications | Complaint sent | Login |
+| Favorites | Cart | Orders |
 |---|---|---|
-| <img src="docs/screenshots/notifications.png" width="240"> | <img src="docs/screenshots/complaint_sent.png" width="240"> | <img src="docs/screenshots/login.png" width="240"> |
+| <img src="docs/screenshots/favorites.png" width="240"> | <img src="docs/screenshots/cart.png" width="240"> | <img src="docs/screenshots/orders.png" width="240"> |
+
+| Settings | Edit profile | Notifications |
+|---|---|---|
+| <img src="docs/screenshots/settings.png" width="240"> | <img src="docs/screenshots/edit_profile.png" width="240"> | <img src="docs/screenshots/notifications.png" width="240"> |
+
+| Complaint sent | | |
+|---|---|---|
+| <img src="docs/screenshots/complaint_sent.png" width="240"> | | |
 
 ## Verification
 
@@ -38,7 +46,7 @@ Checked on this branch:
 - `flutter test`: 4 of 4 pass.
 - The backend host answers: `https://shop-api-rtk0.onrender.com/api/` returned its usual JSON 404 for the bare path today.
 
-Not verified on this branch: the app running end to end against that backend, and the Android build, which the workflow in `.github/workflows/flutter.yml` runs for the first time.
+Not verified on this branch: the app running end to end against that backend (only login, register and the home feed were driven in the browser for the screenshots above), and the Android build, which the workflow in `.github/workflows/flutter.yml` runs for the first time.
 
 Recorded in an earlier review, not re-run since:
 
