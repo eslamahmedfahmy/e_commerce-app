@@ -4,6 +4,10 @@ import 'package:shop_app/features/authentication/presentation/screens/login_scre
 
 String token = '';
 
+/// Navigator key for code that runs without a BuildContext, such as the
+/// network layer reacting to a 401.
+final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
+
 void navigateTo(BuildContext context, Widget widget) =>
     Navigator.push(context, MaterialPageRoute(builder: (context) => widget));
 

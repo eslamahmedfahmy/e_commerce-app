@@ -41,6 +41,7 @@ class MyApp extends StatelessWidget {
       builder: (BuildContext context, Widget? child) {
         return MaterialApp(
           title: AppString.appName,
+          navigatorKey: navigatorKey,
           debugShowCheckedModeBanner: false,
           theme: lightTheme,
           home: startWidget,
