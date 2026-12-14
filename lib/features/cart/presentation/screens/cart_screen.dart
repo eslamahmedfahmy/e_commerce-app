@@ -1,7 +1,7 @@
 
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:shop_app/core/services/services_locator.dart';
@@ -17,10 +17,9 @@ import 'package:shop_app/features/home_data/presentation/screens/bottom_nav_scre
 
 class CartScreen extends StatefulWidget {
   final String? placeDes;
-  late bool openDialog = false;
+  final bool openDialog;
 
-  CartScreen({Key? key, this.placeDes, required this.openDialog})
-      : super(key: key);
+  const CartScreen({super.key, this.placeDes, required this.openDialog});
 
   @override
   State<CartScreen> createState() => _CartScreenState();
@@ -142,18 +141,20 @@ class _CartScreenState extends State<CartScreen> {
                               .bodySmall
                               ?.apply(fontSizeFactor: 1.3.sp),
                         ),
-                        Row(
+                        RadioGroup<int>(
+                          groupValue: cubit.val,
+                          onChanged: (value) {
+                            if (value != null) {
+                              cubit.changeRadioButtonValue(value);
+                            }
+                          },
+                          child: Row(
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: [
                             Radio(
                                 value: 1,
-                                fillColor: MaterialStateColor.resolveWith(
-                                        (states) => AppColors.textBodyMediumColor),
-                                groupValue: cubit.val,
-                                onChanged: ((value) {
-                                  value = int.parse(value.toString());
-                                  cubit.changeRadioButtonValue(value);
-                                })),
+                                fillColor: WidgetStateColor.resolveWith(
+                                        (states) => AppColors.textBodyMediumColor)),
                             Text(
                               AppString.cash,
                               style: Theme.of(context)
@@ -166,13 +167,8 @@ class _CartScreenState extends State<CartScreen> {
                             ),
                             Radio(
                                 value: 2,
-                                groupValue: cubit.val,
-                                fillColor: MaterialStateColor.resolveWith(
-                                        (states) => AppColors.textBodyMediumColor),
-                                onChanged: ((value) {
-                                  value = int.parse(value.toString());
-                                  cubit.changeRadioButtonValue(value);
-                                })),
+                                fillColor: WidgetStateColor.resolveWith(
+                                        (states) => AppColors.textBodyMediumColor)),
                             Text(
                               AppString.visa,
                               style: Theme.of(context)
@@ -181,6 +177,7 @@ class _CartScreenState extends State<CartScreen> {
                                   ?.apply(fontSizeFactor: 1.3.sp),
                             ),
                           ],
+                        ),
                         ),
                       ],
                     );
@@ -276,10 +273,8 @@ class _CartScreenState extends State<CartScreen> {
                             const Spacer(),
                             Padding(
                               padding:
-                              const EdgeInsets.only(right: 17.0)
-                                  .r,
-                              child:
-                              BlocBuilder<CartCubit, CartState>(
+                                  const EdgeInsets.only(right: 17.0).r,
+                              child: BlocBuilder<CartCubit, CartState>(
                                 builder: (context, state) {
                                   var cubit = CartCubit.get(context);
                                   return Text(

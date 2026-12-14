@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shop_app/core/base_use_case/base_use_case.dart';
 import 'package:shop_app/features/cart/domain/entities/add_order.dart';
@@ -18,7 +18,7 @@ class CartCubit extends Cubit<CartState> {
       this.getCartUseCase, this.addOrderUseCase, this.addOrRemoveCartUseCase,this.updateCartUseCase)
       : super(CartInitial());
 
-  static CartCubit get(context) => BlocProvider.of(context);
+  static CartCubit get(BuildContext context) => BlocProvider.of(context);
 
   int quantity = 1;
 
@@ -38,7 +38,7 @@ class CartCubit extends Cubit<CartState> {
 
 
   int val = 1;
-  changeRadioButtonValue(value) {
+  void changeRadioButtonValue(int value) {
     val = value;
     emit(
       ChangeRadioValSuccessState(),

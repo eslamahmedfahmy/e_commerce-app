@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shop_app/features/google_map/domain/entities/place_details_google_maps.dart';
 import 'package:shop_app/features/google_map/domain/entities/search_maps.dart';
@@ -13,7 +13,7 @@ class GoogleMapsCubit extends Cubit<GoogleMapsState>
 {
   GoogleMapsCubit(this.searchMapsUseCase, this.placeDetailsUseCase) : super(GoogleMapsInitial());
 
-  static GoogleMapsCubit get(context) => BlocProvider.of(context);
+  static GoogleMapsCubit get(BuildContext context) => BlocProvider.of(context);
 
 
   SearchMapsUseCase searchMapsUseCase;
@@ -23,7 +23,7 @@ class GoogleMapsCubit extends Cubit<GoogleMapsState>
   }) async
   {
     emit(SearchGoogleMapsLoadingState());
-    final result = await searchMapsUseCase(SearchMapsParameters(place: place, sessionToken: sessionToken)).then((value)
+    await searchMapsUseCase(SearchMapsParameters(place: place, sessionToken: sessionToken)).then((value)
     {
       emit(SearchGoogleMapsSuccessState(value));
     }).catchError((error)
@@ -42,13 +42,13 @@ class GoogleMapsCubit extends Cubit<GoogleMapsState>
       })async
   {
     emit(PlaceDetailsGoogleMapsLoadingState());
-    final result = await placeDetailsUseCase(PlaceDetailsParameters(placeId: placeId, sessionToken: sessionToken)).then((value)
+    await placeDetailsUseCase(PlaceDetailsParameters(placeId: placeId, sessionToken: sessionToken)).then((value)
     {
       emit(PlaceDetailsGoogleMapsSuccessState(value));
     }).catchError((error)
     {
       emit(PlaceDetailsGoogleMapsErrorState(error));
-    });;
+    });
   }
 
 }

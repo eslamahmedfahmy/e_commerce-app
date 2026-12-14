@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
@@ -14,7 +14,7 @@ import 'package:shop_app/features/Setting/presentation/screens/add_complaint_scr
 import 'package:shop_app/features/Setting/presentation/screens/get_order_screen.dart';
 
 class SettingScreen extends StatelessWidget {
-  const SettingScreen({Key? key}) : super(key: key);
+  const SettingScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -69,7 +69,7 @@ class SettingScreen extends StatelessWidget {
                   children: [
                     CircleAvatar(
                       radius: 30.r,
-                      backgroundColor: AppColors.primaryColor.withOpacity(.4),
+                      backgroundColor: AppColors.primaryColor.withValues(alpha: .4),
                       child: FaIcon(
                         FontAwesomeIcons.basketShopping,
                         color: AppColors.scaffoldColor,
@@ -104,7 +104,7 @@ class SettingScreen extends StatelessWidget {
                   children: [
                     CircleAvatar(
                       radius: 30.r,
-                      backgroundColor: AppColors.primaryColor.withOpacity(.4),
+                      backgroundColor: AppColors.primaryColor.withValues(alpha: .4),
                       child: FaIcon(
                         FontAwesomeIcons.globe,
                         color: AppColors.scaffoldColor,
@@ -141,7 +141,7 @@ class SettingScreen extends StatelessWidget {
                   children: [
                     CircleAvatar(
                       radius: 30.r,
-                      backgroundColor: AppColors.primaryColor.withOpacity(.4),
+                      backgroundColor: AppColors.primaryColor.withValues(alpha: .4),
                       child: SvgPicture.asset(
                         'assets/images/Group 601.svg',
                         height: 20,
@@ -177,7 +177,7 @@ class SettingScreen extends StatelessWidget {
                   children: [
                     CircleAvatar(
                       radius: 30.r,
-                      backgroundColor: AppColors.primaryColor.withOpacity(.4),
+                      backgroundColor: AppColors.primaryColor.withValues(alpha: .4),
                       child: SvgPicture.asset(
                         'assets/images/Group 603.svg',
                         height: 20,
@@ -285,7 +285,7 @@ class SettingScreen extends StatelessWidget {
                           CircleAvatar(
                             radius: 25,
                             backgroundColor:
-                            AppColors.primaryColor.withOpacity(.4),
+                            AppColors.primaryColor.withValues(alpha: .4),
                             child: SvgPicture.asset(
                               'assets/images/Export.svg',
                               height: 20,

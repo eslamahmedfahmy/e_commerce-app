@@ -1,5 +1,5 @@
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:shop_app/core/services/services_locator.dart';
@@ -10,9 +10,9 @@ import 'package:shop_app/features/home_data/presentation/components/result_of_se
 import 'package:shop_app/features/home_data/presentation/controller/home_cubit.dart';
 
 class SearchScreen extends StatelessWidget {
-  SearchScreen({Key? key}) : super(key: key);
-  TextEditingController searchController = TextEditingController();
-  var formKey = GlobalKey<FormState>();
+  SearchScreen({super.key});
+  final TextEditingController searchController = TextEditingController();
+  final formKey = GlobalKey<FormState>();
 
   @override
   Widget build(BuildContext context) {

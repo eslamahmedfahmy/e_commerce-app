@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:shop_app/core/utils/common/app_color.dart';
@@ -8,7 +8,7 @@ import 'package:shop_app/core/utils/common/constant.dart';
 import 'package:shop_app/features/home_data/presentation/screens/bottom_nav_screen.dart';
 
 class EmptyCart extends StatelessWidget {
-  const EmptyCart({Key? key}) : super(key: key);
+  const EmptyCart({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +35,7 @@ class EmptyCart extends StatelessWidget {
               style: Theme.of(context).textTheme.headlineLarge!.apply(fontSizeFactor: 1.sp),
             ),
             SizedBox(height: 10.h,),
-            Container(
+            SizedBox(
               width: 268.w,
               child: Text(
                 AppString.emptyBasketDes,

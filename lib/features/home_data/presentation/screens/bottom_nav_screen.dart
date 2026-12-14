@@ -1,5 +1,5 @@
 import 'package:bottom_navy_bar/bottom_navy_bar.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:shop_app/core/services/services_locator.dart';
@@ -10,7 +10,7 @@ import 'package:shop_app/features/home_data/presentation/controller/home_cubit.d
 class BottomNavScreen extends StatelessWidget
 {
   final  int? currentIndex;
-  const BottomNavScreen({Key? key , required this.currentIndex}) : super(key: key);
+  const BottomNavScreen({super.key, required this.currentIndex});
 
   @override
   Widget build(BuildContext context)

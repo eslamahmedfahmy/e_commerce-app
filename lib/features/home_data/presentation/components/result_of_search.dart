@@ -1,5 +1,5 @@
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
@@ -8,7 +8,7 @@ import 'package:shop_app/features/home_data/presentation/controller/home_cubit.d
 import 'package:shop_app/features/home_data/presentation/screens/product_details_screen.dart';
 
 class ResultComponent extends StatelessWidget {
-  const ResultComponent({Key? key}) : super(key: key);
+  const ResultComponent({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -103,15 +103,12 @@ class ResultComponent extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Container(
-                  child: Text(
+                SizedBox(height: 40.h, child: Text(
                     cubit.search[index].name,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: Theme.of(context).textTheme.displaySmall?.apply(fontSizeFactor: 1.sp),
-                  ),
-                  height: 40.h,
-                ),
+                  )),
                 SizedBox(height: 5.h,),
                 Row(
                   children:

@@ -1,18 +1,18 @@
 import 'package:shop_app/core/utils/common/token_storage.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shop_app/features/authentication/presentation/screens/login_screen.dart';
 
 String token = '';
 
-void navigateTo(context, widget) =>
+void navigateTo(BuildContext context, Widget widget) =>
     Navigator.push(context, MaterialPageRoute(builder: (context) => widget));
 
-void navigateAndRemove(context, widget) => Navigator.pushAndRemoveUntil(
+void navigateAndRemove(BuildContext context, Widget widget) => Navigator.pushAndRemoveUntil(
     context, MaterialPageRoute(builder: (context) => widget) ,(route) => false);
 
 void customSnakeBar({
-  required  context,
-  required widget,
+  required BuildContext context,
+  required Widget widget,
   Color? backgroundColor,
 }) =>
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
@@ -39,10 +39,11 @@ Widget customAlertDialog({
     );
 
 
-void signOut(context)
+void signOut(BuildContext context)
 {
   TokenStorage.delete().then((_)
   {
+    if (!context.mounted) return;
     token = '';
     navigateAndRemove(context, LoginScreen());
   });

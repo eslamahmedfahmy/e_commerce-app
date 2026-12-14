@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shop_app/core/base_use_case/base_use_case.dart';
 import 'package:shop_app/features/favorite/domain/entities/favorite.dart';
@@ -13,7 +13,7 @@ class FavoriteCubit extends Cubit<FavoriteState>
 {
   FavoriteCubit(this.getFavoriteUseCase ,this.addOrRemoveFavoriteUseCase ) : super(FavoriteInitial());
 
-  static FavoriteCubit get(context) => BlocProvider.of(context);
+  static FavoriteCubit get(BuildContext context) => BlocProvider.of(context);
 
   GetFavoriteUseCase getFavoriteUseCase;
   List<Favorite> favorite = [];

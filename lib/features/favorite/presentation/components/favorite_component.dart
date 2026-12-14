@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:shop_app/core/utils/common/app_color.dart';
@@ -6,6 +6,8 @@ import 'package:shop_app/features/favorite/presentation/components/empty_favorit
 import 'package:shop_app/features/favorite/presentation/controller/favorite_cubit.dart';
 
 class FavoriteComponent extends StatelessWidget {
+  const FavoriteComponent({super.key});
+
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<FavoriteCubit, FavoriteState>(
@@ -64,7 +66,7 @@ class FavoriteComponent extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Container(
+              SizedBox(
                 height: 60.h,
                 width: 160.w,
                 child: Text(
@@ -90,7 +92,7 @@ class FavoriteComponent extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 mainAxisSize: MainAxisSize.max,
                 children: [
-                  Container(
+                  SizedBox(
                     width: 80.w,
                     child: Text(
                       '${cubit.favorite[index].productItemFavorite!.price.toInt()} LE ',
