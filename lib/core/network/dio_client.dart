@@ -1,6 +1,9 @@
 import 'package:dio/dio.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shop_app/core/network/api_constant.dart';
 import 'package:shop_app/core/utils/common/constant.dart';
+import 'package:shop_app/core/utils/common/token_storage.dart';
+import 'package:shop_app/features/authentication/presentation/screens/login_screen.dart';
 
 /// Shared Dio clients, created once and reused by every data source.
 class DioClient {
@@ -44,8 +47,35 @@ class DioClient {
           }
           handler.next(options);
         },
+        onError: (error, handler) async {
+          // A 401 means the stored token is no longer accepted. Drop it and
+          // send the user back to login instead of letting every later call
+          // fail against a dead session.
+          if (error.response?.statusCode == 401) {
+            await _signOut();
+          }
+          handler.next(error);
+        },
       ),
     );
     return dio;
+  }
+
+  static bool _signingOut = false;
+
+  static Future<void> _signOut() async {
+    if (_signingOut) return;
+    _signingOut = true;
+    try {
+      final navigator = navigatorKey.currentState;
+      token = '';
+      await TokenStorage.delete();
+      navigator?.pushAndRemoveUntil(
+        MaterialPageRoute(builder: (context) => LoginScreen()),
+        (route) => false,
+      );
+    } finally {
+      _signingOut = false;
+    }
   }
 }
