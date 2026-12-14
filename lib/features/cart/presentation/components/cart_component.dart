@@ -5,6 +5,8 @@ import 'package:shop_app/core/utils/common/app_color.dart';
 import 'package:shop_app/features/cart/presentation/controller/cart_cubit.dart';
 
 class CartComponent extends StatelessWidget {
+  const CartComponent({super.key});
+
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<CartCubit, CartState>(

@@ -12,7 +12,7 @@ import 'package:shop_app/features/cart/presentation/screens/cart_screen.dart';
 import 'package:shop_app/features/google_map/domain/entities/place_details_google_maps.dart';
 import 'package:shop_app/features/google_map/domain/entities/search_maps.dart';
 import 'package:shop_app/features/google_map/presentation/component/location_helper.dart';
-import 'package:shop_app/features/google_map/presentation/component/placeItem_widget.dart';
+import 'package:shop_app/features/google_map/presentation/component/place_item_widget.dart';
 import 'package:shop_app/features/google_map/presentation/controller/google_maps_cubit.dart';
 import 'package:uuid/uuid.dart';
 
@@ -24,7 +24,7 @@ class GoogleMapScreen extends StatefulWidget {
 }
 
 class _GoogleMapScreenState extends State<GoogleMapScreen> {
-  Completer<GoogleMapController> _mapController = Completer();
+  final Completer<GoogleMapController> _mapController = Completer();
   List<SearchMaps> places = [];
   static final CameraPosition myCurrentLocationCameraPosition = CameraPosition(
     bearing: 0,
@@ -168,7 +168,7 @@ class _GoogleMapScreenState extends State<GoogleMapScreen> {
         builder: (context, state) {
           if (state is SearchGoogleMapsSuccessState) {
             places = (state).searchMaps;
-            if (places.length != 0) {
+            if (places.isNotEmpty) {
 
               return buildPlacesList();
             } else {
@@ -216,7 +216,7 @@ class _GoogleMapScreenState extends State<GoogleMapScreen> {
   }
 
   //ToDo: these variables for getPlaceLocation
-  Set<Marker> markers = Set();
+  final Set<Marker> markers = {};
   late SearchMaps searchMapsPlaceSuggestion;
   late PlaceDetailsGoogleMaps selectedPlace;
   late Marker searchPlaceMarker;
@@ -272,7 +272,7 @@ class _GoogleMapScreenState extends State<GoogleMapScreen> {
         // Navigator.of(context).toDiagnosticsNode();
       },
       infoWindow: InfoWindow(
-        title: '${searchMapsPlaceSuggestion.description}',
+        title: searchMapsPlaceSuggestion.description,
       ),
       icon: BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueRed),
 
@@ -305,7 +305,7 @@ class _GoogleMapScreenState extends State<GoogleMapScreen> {
           children: [
             position != null
                 ? buildMap()
-                : Center(child: Container(child: CircularProgressIndicator())),
+                : Center(child: CircularProgressIndicator()),
             buildFloatingSearchBar(),
           ],
         ),

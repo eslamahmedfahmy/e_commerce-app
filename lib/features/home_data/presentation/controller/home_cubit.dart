@@ -100,23 +100,19 @@ class HomeCubit extends Cubit<HomeState> {
       emit(ProductErrorState(l.message));
     }, (r) {
       productCubit = r;
-      r.forEach((element)
-      {
+      for (final element in r) {
         favorite.addAll(
             {
               element.id :  element.inFavorites,
             });
 
-      });
-      r.forEach((element)
-      {
+      }for (final element in r) {
         cart.addAll(
             {
               element.id :  element.inCart,
             });
 
-      });
-      emit(ProductSuccessState(r));
+      }emit(ProductSuccessState(r));
     });
   }
 
@@ -173,23 +169,19 @@ class HomeCubit extends Cubit<HomeState> {
       emit(SearchErrorState(l.message));
     }, (r) {
       search = r;
-      r.forEach((element)
-      {
+      for (final element in r) {
         favorite.addAll(
             {
               element.id :  element.inFavorites,
             });
 
-      });
-      r.forEach((element)
-      {
+      }for (final element in r) {
         cart.addAll(
             {
               element.id :  element.inCart,
             });
 
-      });
-      emit(SearchSuccessState(r));
+      }emit(SearchSuccessState(r));
     });
   }
 
@@ -237,23 +229,19 @@ class HomeCubit extends Cubit<HomeState> {
     }, (r)
     {
       categoriesDetails = r;
-      r.forEach((element)
-      {
+      for (final element in r) {
         favorite.addAll(
             {
               element.id :  element.inFavorites,
             });
 
-      });
-      r.forEach((element)
-      {
+      }for (final element in r) {
         cart.addAll(
             {
               element.id :  element.inCart,
             });
 
-      });
-      emit(CategoriesDetailsSuccessState(r));
+      }emit(CategoriesDetailsSuccessState(r));
     });
   }
 }

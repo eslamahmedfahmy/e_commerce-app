@@ -12,8 +12,8 @@ import 'package:shop_app/features/home_data/presentation/screens/bottom_nav_scre
 class AddComplaintScreen extends StatelessWidget {
   AddComplaintScreen({super.key});
 
-  var formState = GlobalKey<FormState>();
-  var complaintController = TextEditingController();
+  final formState = GlobalKey<FormState>();
+  final complaintController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {

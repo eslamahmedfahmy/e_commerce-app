@@ -9,7 +9,7 @@ class ProductDetailsScreen extends StatelessWidget {
 
   ProductDetailsScreen({super.key, required this.productId});
 
-  PageController boardController = PageController();
+  final PageController boardController = PageController();
 
 
   @override

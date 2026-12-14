@@ -109,8 +109,7 @@ class ProductComponent extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SizedBox(
-                  child: Text(
+                SizedBox(height: 40.h, child: Text(
                     cubit.productCubit[index].name,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
@@ -118,9 +117,7 @@ class ProductComponent extends StatelessWidget {
                         .textTheme
                         .displaySmall
                         ?.apply(fontSizeFactor: 1.sp),
-                  ),
-                  height: 40.h,
-                ),
+                  )),
                 SizedBox(
                   height: 5.h,
                 ),

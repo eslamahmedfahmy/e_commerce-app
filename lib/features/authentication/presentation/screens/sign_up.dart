@@ -12,11 +12,11 @@ import 'package:shop_app/features/home_data/presentation/screens/bottom_nav_scre
 
 class SignUpScreen extends StatelessWidget
 {
-  var formKey = GlobalKey<FormState>();
-  var emailController = TextEditingController();
-  var passwordController = TextEditingController();
-  var phoneController = TextEditingController();
-  var nameController = TextEditingController();
+  final formKey = GlobalKey<FormState>();
+  final emailController = TextEditingController();
+  final passwordController = TextEditingController();
+  final phoneController = TextEditingController();
+  final nameController = TextEditingController();
 
   SignUpScreen({super.key});
 

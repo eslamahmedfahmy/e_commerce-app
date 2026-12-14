@@ -1,7 +1,7 @@
 import 'package:shop_app/features/cart/domain/entities/add_order.dart';
 
 class AddOrderModel extends AddOrder {
-  AddOrderModel({
+  const AddOrderModel({
     required super.paymentMethod,
     required super.cost,
     required super.vat,

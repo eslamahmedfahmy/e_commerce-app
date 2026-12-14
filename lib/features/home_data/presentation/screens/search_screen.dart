@@ -11,8 +11,8 @@ import 'package:shop_app/features/home_data/presentation/controller/home_cubit.d
 
 class SearchScreen extends StatelessWidget {
   SearchScreen({super.key});
-  TextEditingController searchController = TextEditingController();
-  var formKey = GlobalKey<FormState>();
+  final TextEditingController searchController = TextEditingController();
+  final formKey = GlobalKey<FormState>();
 
   @override
   Widget build(BuildContext context) {

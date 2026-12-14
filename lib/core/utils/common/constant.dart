@@ -43,6 +43,7 @@ void signOut(BuildContext context)
 {
   TokenStorage.delete().then((_)
   {
+    if (!context.mounted) return;
     token = '';
     navigateAndRemove(context, LoginScreen());
   });

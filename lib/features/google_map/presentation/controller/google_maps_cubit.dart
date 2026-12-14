@@ -23,7 +23,7 @@ class GoogleMapsCubit extends Cubit<GoogleMapsState>
   }) async
   {
     emit(SearchGoogleMapsLoadingState());
-    final result = await searchMapsUseCase(SearchMapsParameters(place: place, sessionToken: sessionToken)).then((value)
+    await searchMapsUseCase(SearchMapsParameters(place: place, sessionToken: sessionToken)).then((value)
     {
       emit(SearchGoogleMapsSuccessState(value));
     }).catchError((error)
@@ -42,13 +42,13 @@ class GoogleMapsCubit extends Cubit<GoogleMapsState>
       })async
   {
     emit(PlaceDetailsGoogleMapsLoadingState());
-    final result = await placeDetailsUseCase(PlaceDetailsParameters(placeId: placeId, sessionToken: sessionToken)).then((value)
+    await placeDetailsUseCase(PlaceDetailsParameters(placeId: placeId, sessionToken: sessionToken)).then((value)
     {
       emit(PlaceDetailsGoogleMapsSuccessState(value));
     }).catchError((error)
     {
       emit(PlaceDetailsGoogleMapsErrorState(error));
-    });;
+    });
   }
 
 }

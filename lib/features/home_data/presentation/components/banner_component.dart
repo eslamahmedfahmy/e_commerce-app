@@ -16,7 +16,7 @@ class BannerComponent extends StatelessWidget {
             ? const Center(child: CircularProgressIndicator())
             : CarouselSlider.builder(
           itemCount: cubit.bannerCubit.length,
-          itemBuilder: (context, index, int) => Image.network(
+          itemBuilder: (context, index, pageIndex) => Image.network(
             cubit.bannerCubit[index].image,
             fit: BoxFit.cover,
             width: MediaQuery.of(context).size.width,

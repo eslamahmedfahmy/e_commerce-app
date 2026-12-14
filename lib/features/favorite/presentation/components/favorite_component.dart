@@ -6,6 +6,8 @@ import 'package:shop_app/features/favorite/presentation/components/empty_favorit
 import 'package:shop_app/features/favorite/presentation/controller/favorite_cubit.dart';
 
 class FavoriteComponent extends StatelessWidget {
+  const FavoriteComponent({super.key});
+
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<FavoriteCubit, FavoriteState>(

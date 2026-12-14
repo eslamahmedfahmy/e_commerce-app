@@ -11,9 +11,9 @@ import 'package:shop_app/features/authentication/presentation/screens/sign_up.da
 import 'package:shop_app/features/home_data/presentation/screens/bottom_nav_screen.dart';
 
 class LoginScreen extends StatelessWidget {
-  var formKey = GlobalKey<FormState>();
-  var emailController = TextEditingController();
-  var passwordController = TextEditingController();
+  final formKey = GlobalKey<FormState>();
+  final emailController = TextEditingController();
+  final passwordController = TextEditingController();
 
   LoginScreen({super.key});
 

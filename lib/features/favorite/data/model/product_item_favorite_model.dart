@@ -19,7 +19,7 @@ class ProductItemFavoriteModel extends ProductItemFavorite
         oldPrice: json['old_price'].toDouble(),
         discount: json['discount'].toDouble(),
         image: json['image'],
-        name: json['name'] != null ? json['name'] : null,
-        description: json['description'] != null ? json['description'] : null,
+        name: json['name'],
+        description: json['description'],
       );
 }

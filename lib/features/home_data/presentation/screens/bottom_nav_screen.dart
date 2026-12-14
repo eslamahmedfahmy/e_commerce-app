@@ -10,7 +10,7 @@ import 'package:shop_app/features/home_data/presentation/controller/home_cubit.d
 class BottomNavScreen extends StatelessWidget
 {
   final  int? currentIndex;
-  const BottomNavScreen({Key? key , required this.currentIndex});
+  const BottomNavScreen({super.key, required this.currentIndex});
 
   @override
   Widget build(BuildContext context)

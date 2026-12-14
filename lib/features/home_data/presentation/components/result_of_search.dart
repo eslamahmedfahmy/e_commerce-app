@@ -103,15 +103,12 @@ class ResultComponent extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SizedBox(
-                  child: Text(
+                SizedBox(height: 40.h, child: Text(
                     cubit.search[index].name,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: Theme.of(context).textTheme.displaySmall?.apply(fontSizeFactor: 1.sp),
-                  ),
-                  height: 40.h,
-                ),
+                  )),
                 SizedBox(height: 5.h,),
                 Row(
                   children:

@@ -84,14 +84,12 @@ class YourOrdersComponent extends StatelessWidget {
             ),
             Row(
               children: [
-                Container(
-                  child: Text(
+                Text(
                     AppString.status,
                     style: Theme.of(context).textTheme.bodyMedium?.apply(
                       fontSizeFactor: 1.sp,
                     ),
                   ),
-                ),
                 SizedBox(
                   width: 36.w,
                 ),

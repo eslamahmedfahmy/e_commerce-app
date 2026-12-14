@@ -8,7 +8,7 @@ import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 class PageViewComponent extends StatelessWidget {
   PageViewComponent({super.key});
 
-  PageController boardController = PageController();
+  final PageController boardController = PageController();
 
   @override
   Widget build(BuildContext context) {
@@ -81,15 +81,14 @@ class PageViewComponent extends StatelessWidget {
                   ),
                   SizedBox(height: 20.h,),
                   SingleChildScrollView(
-                    child: Container(
-                        child: Text(
+                    child: Text(
                           cubit.productDetails.description,
                           style: Theme.of(context)
                               .textTheme
                               .displayLarge
                               ?.apply(fontSizeFactor: 1.sp),
                           maxLines: 10,
-                        )),
+                        ),
                   ),
                 ],
               ),

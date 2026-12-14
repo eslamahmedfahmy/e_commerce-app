@@ -10,7 +10,7 @@ class ChangeBottomNavState extends HomeState {}
 class BannerLoadingState extends HomeState {}
 
 class BannerSuccessState extends HomeState {
-  List<BannerData> bannerData;
+  final List<BannerData> bannerData;
 
   BannerSuccessState(this.bannerData);
 }
@@ -24,7 +24,7 @@ class BannerErrorState extends HomeState {
 class CategoriesLoadingState extends HomeState {}
 
 class CategoriesSuccessState extends HomeState {
-  List<Categories> categories;
+  final List<Categories> categories;
 
   CategoriesSuccessState(this.categories);
 }
@@ -38,7 +38,7 @@ class CategoriesErrorState extends HomeState {
 class ProductLoadingState extends HomeState {}
 
 class ProductSuccessState extends HomeState {
-  List<Product> product;
+  final List<Product> product;
 
   ProductSuccessState(this.product);
 }
@@ -52,7 +52,7 @@ class ProductErrorState extends HomeState {
 class AddFavoriteLoadingState extends HomeState {}
 
 class AddFavoriteSuccessState extends HomeState {
-  AddFavorite addFavorite;
+  final AddFavorite addFavorite;
 
   AddFavoriteSuccessState(this.addFavorite);
 }
@@ -66,7 +66,7 @@ class AddFavoriteErrorState extends HomeState {
 class AddCartLoadingState extends HomeState {}
 
 class AddCartSuccessState extends HomeState {
-  AddToCart addCart;
+  final AddToCart addCart;
 
   AddCartSuccessState(this.addCart);
 }

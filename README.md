@@ -11,7 +11,8 @@ The app talks to the hosted [shop-api](https://github.com/eslamahmedfahmy/shop-a
 
 ## Screenshots
 
-Taken from the web build against the live backend.
+From the web build against the live backend, captured in the earlier review
+noted below and not re-captured since.
 
 | Home | Category | Details |
 |---|---|---|
@@ -29,11 +30,20 @@ Taken from the web build against the live backend.
 |---|---|---|
 | <img src="docs/screenshots/notifications.png" width="240"> | <img src="docs/screenshots/complaint_sent.png" width="240"> | <img src="docs/screenshots/login.png" width="240"> |
 
-## Tested on the live backend (web build)
+## Verification
 
-Pass: register, login, logout and login again, home with images, favorites, add to cart and cart total, product details, search, category list, orders list, cancel order, send complaint, settings page, notifications screen (empty state), edit profile (saved on the server, checked with a fresh login).
+Checked on this branch:
 
-Not tested: Android and iOS builds, the map screen and checkout place picker (needs a Google Maps key, so test orders were created through the API), a notification list with real items (the server had none), error paths of edit profile (duplicate or invalid email).
+- `flutter analyze`: no issues.
+- `flutter test`: 4 of 4 pass.
+- The backend host answers: `https://shop-api-rtk0.onrender.com/api/` returned its usual JSON 404 for the bare path today.
+
+Not verified on this branch: the app running end to end against that backend, and the Android build, which the workflow in `.github/workflows/flutter.yml` runs for the first time.
+
+Recorded in an earlier review, not re-run since:
+
+- Passed then: register, login, logout and login again, home with images, favorites, add to cart and cart total, product details, search, category list, orders list, cancel order, send complaint, settings page, notifications screen (empty state), edit profile (saved on the server, checked with a fresh login).
+- Not covered then: Android and iOS builds, the map screen and checkout place picker (needs a Google Maps key, so test orders were created through the API), a notification list with real items (the server had none), error paths of edit profile (duplicate or invalid email).
 
 ## Requirements
 
