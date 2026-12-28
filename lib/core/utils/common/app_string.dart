@@ -1,7 +1,7 @@
 class AppString
 {
-  static const appName = 'Only One';
-  static const loginDes = 'Login to Only One';
+  static const appName = 'Shop App';
+  static const loginDes = 'Login to Shop App';
   static const email = 'Email';
   static const password = 'Password';
   static const name = 'Name';
@@ -35,9 +35,9 @@ class AppString
   static const emptyBasket = 'Empty Basket';
   static const emptyFavorite = 'Empty Favorite';
   static const emptyOrders = 'Not Order Yet';
-  static const emptyBasketDes = 'Your basket is still empty, browse the attractive promos from only one';
-  static const emptyFavoriteDes = 'Your Favorite is still empty, browse the attractive promos from only one';
-  static const emptyOrdersDes = 'Your Order is still empty, browse the attractive promos from only one';
+  static const emptyBasketDes = 'Your basket is still empty, browse the attractive promos from Shop App';
+  static const emptyFavoriteDes = 'Your Favorite is still empty, browse the attractive promos from Shop App';
+  static const emptyOrdersDes = 'Your Order is still empty, browse the attractive promos from Shop App';
   static const addYourAddress = 'Add your Address';
   static const selectYourAddress = 'Select your Address From Google maps';
   static const paymentMethod = 'payment method :';
